@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->text('description')->nullable();
-            $table->foreignId('instructor_id')->constrained('users')->onDelete('cascade'); // FK user
+            $table->foreignId('instructor_id')->constrained('users')->onDelete('restrict'); // FK user
             $table->string('thumbnail')->nullable();
             $table->timestamps();
         });

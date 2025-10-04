@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('enrollments', function (Blueprint $table) {
             $table->id();
             $table->foreignId('student_id')->constrained('users')->onDelete('cascade'); // FK user
-            $table->foreignId('course_id')->constrained('courses')->onDelete('cascade'); // FK course
-            $table->enum('status', ['pending', 'enrolled', 'completed'])->default('pending');
+            $table->foreignId('course_id')->constrained('courses')->onDelete('restrict'); // FK course
+            $table->enum('status', ['pending', 'canceled', 'enrolled', 'completed'])->default('pending');
             $table->timestamps();
 
             $table->unique(['student_id', 'course_id']); // evitar duplicar matrícula
