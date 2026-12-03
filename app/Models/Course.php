@@ -85,7 +85,8 @@ class Course extends Model
 
     protected function thumbnailUrl(): Attribute
     {
-        return Attribute::get(fn () => $this->thumbnail ? Storage::disk('public')->url($this->thumbnail) : null);
+        // url() usa o endereço do pedido atual: funciona em localhost, atrás de proxy e em produção
+        return Attribute::get(fn () => $this->thumbnail ? url('storage/' . ltrim($this->thumbnail, '/')) : null);
     }
 
     // ── Relações ──────────────────────────────────────────

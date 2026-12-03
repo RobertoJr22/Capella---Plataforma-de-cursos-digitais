@@ -59,6 +59,19 @@ function PurchaseBox({ course, onEnrolled }) {
 
   const free = isFree(course);
   const hasAccess = course.enrollment && ACCESS.includes(course.enrollment.status);
+  const [methods, setMethods] = useState([]);
+
+  // métodos de pagamento ativos (os que já têm dados configurados)
+  useEffect(() => {
+    if (free) return;
+    api
+      .get('/payment-methods')
+      .then(({ data }) => setMethods(data.methods.map((m) => m.label.toLowerCase())))
+      .catch(() => {});
+  }, [free]);
+
+  const methodsText =
+    methods.length > 1 ? `${methods.slice(0, -1).join(', ')} ou ${methods[methods.length - 1]}` : methods[0] || '';
   const manages = user && (user.role === 'admin' || user.id === course.instructor_id);
 
   const enroll = async () => {
@@ -133,7 +146,7 @@ function PurchaseBox({ course, onEnrolled }) {
           <p className="purchase-card__note">
             <ShieldCheck size={16} aria-hidden="true" />
             <span>
-              Pagamento por transferência, Multicaixa Express ou PayPay.
+              {methodsText ? `Pagamento por ${methodsText}. ` : 'Pagamento manual, confirmado pela nossa equipa. '}
               Acesso libertado após confirmação.
             </span>
           </p>
