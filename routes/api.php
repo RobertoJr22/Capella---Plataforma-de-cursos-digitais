@@ -16,7 +16,7 @@ use App\Http\Controllers\QuestionController;
 
 /*
 |--------------------------------------------------------------------------
-| API Routes — Capella (plataforma de venda de cursos)
+| API Routes — KAPELLA (plataforma de venda de cursos)
 |--------------------------------------------------------------------------
 | Papéis:
 |  - student:    compra/inscreve-se em cursos, assiste às aulas, faz perguntas

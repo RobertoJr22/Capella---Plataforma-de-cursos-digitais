@@ -59,7 +59,7 @@ export default function Courses() {
             Cursos <span className="italic-accent">online</span>
           </>
         }
-        lead="Aprenda com os arquitetos da Capella Studio, ao seu ritmo, com materiais de apoio e acompanhamento nas dúvidas."
+        lead="Aprenda com os arquitetos da KAPELLA Studio, ao seu ritmo, com materiais de apoio e acompanhamento nas dúvidas."
         crumbs={[{ label: 'Cursos' }]}
       />
 

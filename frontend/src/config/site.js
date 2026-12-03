@@ -1,9 +1,9 @@
 /**
- * Conteúdos institucionais da Capella Studio.
+ * Conteúdos institucionais da KAPELLA Studio.
  * Contactos reais (ficha de dados da empresa). Morada e horário ainda por confirmar.
  */
 export const SITE = {
-  name: 'Capella Studio',
+  name: 'KAPELLA Studio',
   tagline: 'Atelier de arquitetura e escola de projeto',
   description:
     'Projetos de arquitetura, plantas e formação para quem quer aprender a desenhar e a construir melhor.',
@@ -19,7 +19,7 @@ export const SITE = {
   // Deixar vazio para esconder. label = texto mostrado no site.
   social: [
     { name: 'Instagram', label: '@kapella.studioo', url: 'https://www.instagram.com/kapella.studioo/' },
-    { name: 'Facebook', label: 'Kapella Estúdio', url: '' }, // TODO: link da página
+    { name: 'Facebook', label: 'KAPELLA Estúdio', url: '' }, // TODO: link da página
     { name: 'TikTok', label: '', url: '' },
   ],
 };

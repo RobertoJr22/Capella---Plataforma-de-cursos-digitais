@@ -6,7 +6,7 @@ use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /**
- * Base de todas as notificações da Capella.
+ * Base de todas as notificações da KAPELLA.
  *
  * Cada notificação vai para o sininho (canal "database") e, quando $mail = true, também por email.
  * Os dados guardados têm sempre o mesmo formato, para o frontend os mostrar de forma genérica:

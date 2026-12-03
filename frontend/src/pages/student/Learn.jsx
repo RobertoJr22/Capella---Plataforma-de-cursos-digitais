@@ -360,7 +360,7 @@ export default function Learn() {
   useEffect(() => {
     if (course && lesson) document.title = `${lesson.title} · ${course.title}`;
     return () => {
-      document.title = 'Capella Studio';
+      document.title = 'KAPELLA Studio';
     };
   }, [course, lesson]);
 

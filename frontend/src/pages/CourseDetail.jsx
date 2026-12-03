@@ -190,9 +190,9 @@ export default function CourseDetail() {
   }, [load]);
 
   useEffect(() => {
-    if (course) document.title = `${course.title} · Capella Studio`;
+    if (course) document.title = `${course.title} · KAPELLA Studio`;
     return () => {
-      document.title = 'Capella Studio';
+      document.title = 'KAPELLA Studio';
     };
   }, [course]);
 
@@ -283,7 +283,7 @@ export default function CourseDetail() {
                   </span>
                   <div>
                     <strong>{course.instructor.name}</strong>
-                    <p className="muted">Arquiteto(a) da equipa Capella Studio</p>
+                    <p className="muted">Arquiteto(a) da equipa KAPELLA Studio</p>
                   </div>
                 </div>
               </div>

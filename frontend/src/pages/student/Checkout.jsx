@@ -9,7 +9,7 @@ import { SITE } from '../../config/site';
 
 const METHOD_ICON = { bank_transfer: Building2, multicaixa_express: Smartphone, paypay: Wallet };
 const METHOD_HINT = {
-  bank_transfer: 'Transferência ou depósito para o IBAN da Capella Studio.',
+  bank_transfer: 'Transferência ou depósito para o IBAN da KAPELLA Studio.',
   multicaixa_express: 'Pague pela app Multicaixa Express para o número indicado.',
   paypay: 'Pague pela app PayPay para o número indicado.',
 };
