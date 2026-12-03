@@ -6,6 +6,7 @@ use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Lesson;
 use App\Models\LessonProgress;
+use App\Notifications\CourseCompletedNotification;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -83,9 +84,14 @@ class LessonProgressController extends Controller
             ->count();
 
         $finished = $total > 0 && $done >= $total;
+        $justFinished = $finished && $enrollment->status !== Enrollment::STATUS_COMPLETED;
 
         $enrollment->status = $finished ? Enrollment::STATUS_COMPLETED : Enrollment::STATUS_ACTIVE;
         $enrollment->completed_at = $finished ? ($enrollment->completed_at ?? now()) : null;
         $enrollment->save();
+
+        if ($justFinished) {
+            Auth::user()->notify(new CourseCompletedNotification($enrollment->course));
+        }
     }
 }

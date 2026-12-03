@@ -6,9 +6,12 @@ use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Lesson;
 use App\Models\User;
+use App\Notifications\NewLessonNotification;
+use App\Notifications\Recipients;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 
 class LessonController extends Controller
@@ -111,6 +114,10 @@ class LessonController extends Controller
         }
 
         $lesson->save();
+
+        if ($course->isPublished()) {
+            Notification::send(Recipients::courseStudents($course), new NewLessonNotification($lesson->setRelation('course', $course)));
+        }
 
         return response()->json([
             'message' => 'Aula criada com sucesso!',

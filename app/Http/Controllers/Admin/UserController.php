@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Notifications\AccountCreatedNotification;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -39,6 +40,8 @@ class UserController extends Controller
         ]);
 
         $user = User::create($data); // password com cast "hashed"
+
+        $user->notify(new AccountCreatedNotification($user->role));
 
         return response()->json(['message' => 'Conta criada', 'user' => $user], 201);
     }

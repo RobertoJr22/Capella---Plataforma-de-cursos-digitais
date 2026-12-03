@@ -6,9 +6,13 @@ use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Lesson;
 use App\Models\LessonProgress;
+use App\Notifications\EnrollmentStatusChangedNotification;
+use App\Notifications\NewEnrollmentNotification;
+use App\Notifications\Recipients;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 
 /**
  * Matrículas = acesso a um curso.
@@ -22,12 +26,16 @@ class EnrollmentController extends Controller
      * - Admin: todas
      * - Instrutor: alunos dos seus cursos
      * - Estudante: as suas ("Os meus cursos")
+     * Filtros: ?course_id= (ex.: página "alunos do curso"), ?status=
      */
-    public function index()
+    public function index(Request $request)
     {
         $user = Auth::user();
 
-        $query = Enrollment::query()->latest();
+        $query = Enrollment::query()
+            ->when($request->filled('course_id'), fn ($q) => $q->where('course_id', $request->course_id))
+            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
+            ->latest();
 
         if ($user->isAdmin()) {
             $query->with(['student:id,name,email', 'course:id,title,slug']);
@@ -69,6 +77,11 @@ class EnrollmentController extends Controller
             'status' => Enrollment::STATUS_ACTIVE,
         ]);
 
+        Notification::send(
+            Recipients::courseInstructor($course),
+            new NewEnrollmentNotification($enrollment->setRelations(['course' => $course, 'student' => $user]))
+        );
+
         return response()->json([
             'message' => 'Inscrição efectuada com sucesso!',
             'enrollment' => $enrollment,
@@ -86,11 +99,17 @@ class EnrollmentController extends Controller
             'status' => 'required|in:' . implode(',', Enrollment::STATUSES),
         ]);
 
+        $changed = $enrollment->status !== $data['status'];
+
         $enrollment->status = $data['status'];
         $enrollment->completed_at = $data['status'] === Enrollment::STATUS_COMPLETED
             ? ($enrollment->completed_at ?? now())
             : null;
         $enrollment->save();
+
+        if ($changed) {
+            $enrollment->student->notify(new EnrollmentStatusChangedNotification($enrollment->load('course')));
+        }
 
         return response()->json(['message' => 'Status atualizado com sucesso', 'enrollment' => $enrollment]);
     }

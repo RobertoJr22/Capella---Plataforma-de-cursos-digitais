@@ -5,8 +5,12 @@ namespace App\Http\Controllers;
 use App\Models\Answer;
 use App\Models\Lesson;
 use App\Models\Question;
+use App\Notifications\NewAnswerNotification;
+use App\Notifications\NewQuestionNotification;
+use App\Notifications\Recipients;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 
 /**
  * ❓ Dúvidas por aula. Quem tem acesso ao curso pode perguntar e responder;
@@ -38,7 +42,13 @@ class QuestionController extends Controller
             'body' => $data['body'],
         ]);
 
-        return response()->json($question->load(self::WITH), 201);
+        // Instrutor do curso é avisado a cada pergunta nova
+        Notification::send(
+            Recipients::courseInstructor($lesson->course, except: Auth::user()),
+            new NewQuestionNotification($question->setRelations(['lesson' => $lesson, 'user' => Auth::user()]))
+        );
+
+        return response()->json($question->unsetRelation('lesson')->load(self::WITH), 201);
     }
 
     public function answer(Request $request, string $questionId)
@@ -52,8 +62,17 @@ class QuestionController extends Controller
             'user_id' => Auth::id(),
             'body' => $data['body'],
         ]);
+        $answer->setRelations(['question' => $question, 'user' => Auth::user()]);
 
-        return response()->json($answer->load('user:id,name,role'), 201);
+        // Autor da pergunta (se não for ele a responder): "X respondeu à sua pergunta"
+        if ((int) $question->user_id !== (int) Auth::id()) {
+            $question->user->notify(new NewAnswerNotification($answer, isQuestionAuthor: true));
+        }
+
+        // Quem já participou na discussão + instrutor do curso
+        Notification::send(Recipients::discussionFollowers($answer), new NewAnswerNotification($answer, isQuestionAuthor: false));
+
+        return response()->json($answer->unsetRelation('question')->load('user:id,name,role'), 201);
     }
 
     /**

@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AuthController;
@@ -8,6 +9,7 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\LessonController;
 use App\Http\Controllers\LessonProgressController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\QuestionController;
 
@@ -23,8 +25,13 @@ use App\Http\Controllers\QuestionController;
 */
 
 // 🔐 Autenticação pública (o registo cria sempre estudantes)
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
+// throttle: limita tentativas por minuto (protege contra força bruta e spam de emails)
+Route::middleware('throttle:20,1')->group(function () {
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
+    Route::post('/reset-password', [AuthController::class, 'resetPassword']);
+});
 
 // 🛒 Loja (público; com token mostra também a matrícula/encomenda do utilizador)
 Route::get('courses', [CourseController::class, 'index']);
@@ -44,6 +51,15 @@ Route::middleware('auth:sanctum')->group(function () {
     // 👤 Sessão do usuário
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
+    Route::put('/me', [AuthController::class, 'updateProfile']);
+    Route::put('/me/password', [AuthController::class, 'changePassword']);
+
+    // 🔔 Notificações
+    Route::get('notifications', [NotificationController::class, 'index']);
+    Route::get('notifications/unread-count', [NotificationController::class, 'unreadCount']);
+    Route::post('notifications/read-all', [NotificationController::class, 'markAllAsRead']);
+    Route::post('notifications/{id}/read', [NotificationController::class, 'markAsRead']);
+    Route::delete('notifications/{id}', [NotificationController::class, 'destroy']);
 
     // 🎓 Gestão de cursos (instrutor: os seus; admin: todos)
     Route::middleware('role:instructor,admin')->group(function () {
@@ -107,6 +123,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // 👥 Administração de contas
     Route::middleware('role:admin')->prefix('admin')->group(function () {
+        Route::get('stats', AdminDashboardController::class);
         Route::get('users', [AdminUserController::class, 'index']);
         Route::post('users', [AdminUserController::class, 'store']);
         Route::put('users/{user}', [AdminUserController::class, 'update']);

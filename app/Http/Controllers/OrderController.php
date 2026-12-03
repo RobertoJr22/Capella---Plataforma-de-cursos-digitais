@@ -5,9 +5,18 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Order;
+use App\Notifications\InvoiceAvailableNotification;
+use App\Notifications\NewEnrollmentNotification;
+use App\Notifications\OrderApprovedNotification;
+use App\Notifications\OrderCanceledNotification;
+use App\Notifications\OrderCreatedNotification;
+use App\Notifications\OrderRejectedNotification;
+use App\Notifications\PaymentProofUploadedNotification;
+use App\Notifications\Recipients;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 
 /**
@@ -95,11 +104,14 @@ class OrderController extends Controller
             'payment_method' => $data['payment_method'],
             'status' => Order::STATUS_AWAITING_PAYMENT,
         ]);
+        $order->refresh()->setRelation('course', $course);
+
+        $user->notify(new OrderCreatedNotification($order));
 
         return response()->json([
             'message' => 'Encomenda criada. Efectue o pagamento e envie o comprovativo.',
-            'order' => $order->fresh(),
-            'payment_instructions' => $order->fresh()->paymentInstructions(),
+            'order' => $order->withoutRelations(),
+            'payment_instructions' => $order->paymentInstructions(),
         ], 201);
     }
 
@@ -144,7 +156,9 @@ class OrderController extends Controller
             'rejection_reason' => null,
         ]);
 
-        return response()->json(['message' => 'Comprovativo enviado. Aguarde a confirmação.', 'order' => $order]);
+        Notification::send(Recipients::admins(), new PaymentProofUploadedNotification($order->load(['user', 'course'])));
+
+        return response()->json(['message' => 'Comprovativo enviado. Aguarde a confirmação.', 'order' => $order->withoutRelations()]);
     }
 
     /**
@@ -174,7 +188,12 @@ class OrderController extends Controller
 
         $order->update(['status' => Order::STATUS_CANCELED]);
 
-        return response()->json(['message' => 'Encomenda cancelada', 'order' => $order]);
+        // Cancelada pela organização (admin) → avisar o estudante
+        if ((int) $order->user_id !== (int) Auth::id()) {
+            $order->user->notify(new OrderCanceledNotification($order->load('course')));
+        }
+
+        return response()->json(['message' => 'Encomenda cancelada', 'order' => $order->withoutRelations()]);
     }
 
     /**
@@ -203,6 +222,15 @@ class OrderController extends Controller
             );
         });
 
+        $order->load(['user', 'course']);
+        $order->user->notify(new OrderApprovedNotification($order));
+        Notification::send(
+            Recipients::courseInstructor($order->course),
+            new NewEnrollmentNotification($enrollment->setRelations(['course' => $order->course, 'student' => $order->user]))
+        );
+        $order->unsetRelations();
+        $enrollment->unsetRelations();
+
         return response()->json([
             'message' => 'Pagamento confirmado. O estudante já tem acesso ao curso.',
             'order' => $order,
@@ -230,7 +258,9 @@ class OrderController extends Controller
             'reviewed_at' => now(),
         ]);
 
-        return response()->json(['message' => 'Pagamento rejeitado', 'order' => $order]);
+        $order->user->notify(new OrderRejectedNotification($order->load('course')));
+
+        return response()->json(['message' => 'Pagamento rejeitado', 'order' => $order->withoutRelations()]);
     }
 
     /**
@@ -260,7 +290,9 @@ class OrderController extends Controller
 
         $order->save();
 
-        return response()->json(['message' => 'Fatura registada', 'order' => $order]);
+        $order->user->notify(new InvoiceAvailableNotification($order->load('course')));
+
+        return response()->json(['message' => 'Fatura registada', 'order' => $order->withoutRelations()]);
     }
 
     /**

@@ -4,8 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Announcement;
 use App\Models\Course;
+use App\Notifications\NewAnnouncementNotification;
+use App\Notifications\Recipients;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 
 /**
  * 📢 Avisos do instrutor/admin para os alunos de um curso.
@@ -35,6 +38,12 @@ class AnnouncementController extends Controller
         ]);
 
         $announcement = $course->announcements()->create($data + ['user_id' => Auth::id()]);
+
+        Notification::send(
+            Recipients::courseStudents($course, except: Auth::user()),
+            new NewAnnouncementNotification($announcement->setRelations(['course' => $course, 'user' => Auth::user()]))
+        );
+        $announcement->unsetRelation('course');
 
         return response()->json($announcement->load('user:id,name'), 201);
     }

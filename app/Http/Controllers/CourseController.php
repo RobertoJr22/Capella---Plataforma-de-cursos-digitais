@@ -6,8 +6,12 @@ use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Order;
 use App\Models\User;
+use App\Notifications\CourseStatusChangedNotification;
+use App\Notifications\CourseSubmittedNotification;
+use App\Notifications\Recipients;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
@@ -197,6 +201,11 @@ class CourseController extends Controller
 
         $course->update(['status' => Course::STATUS_IN_REVIEW]);
 
+        Notification::send(
+            Recipients::admins(except: Auth::user()),
+            new CourseSubmittedNotification($course->load('instructor'))
+        );
+
         return response()->json(['message' => 'Curso enviado para revisão', 'course' => $course]);
     }
 
@@ -221,6 +230,8 @@ class CourseController extends Controller
         $course->published_at ??= now();
         $course->save();
 
+        Notification::send(Recipients::courseInstructor($course, except: Auth::user()), new CourseStatusChangedNotification($course));
+
         return response()->json(['message' => 'Curso publicado', 'course' => $course]);
     }
 
@@ -230,7 +241,12 @@ class CourseController extends Controller
     public function unpublish(string $id)
     {
         $course = Course::findOrFail($id);
+        $wasDraft = $course->status === Course::STATUS_DRAFT;
         $course->update(['status' => Course::STATUS_DRAFT]);
+
+        if (!$wasDraft) {
+            Notification::send(Recipients::courseInstructor($course, except: Auth::user()), new CourseStatusChangedNotification($course));
+        }
 
         return response()->json(['message' => 'Curso retirado da loja (rascunho)', 'course' => $course]);
     }
