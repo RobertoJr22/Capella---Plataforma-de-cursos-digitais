@@ -56,15 +56,27 @@ api.interceptors.response.use(
   }
 );
 
-/** Mensagem legível a partir de um erro da API */
-export function errorMessage(error, fallback = 'Ocorreu um erro. Tente novamente.') {
+/** Mensagem legível a partir de um erro da API (nunca mostra detalhes técnicos) */
+export function errorMessage(error, fallback = 'Não foi possível concluir o pedido. Tente outra vez.') {
   if (!error?.response) {
-    return 'Não foi possível ligar ao servidor. Verifique a sua ligação.';
+    if (error?.code === 'ECONNABORTED') return 'O servidor demorou demasiado a responder. Tente outra vez.';
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return 'Está sem ligação à internet. Verifique a rede e tente outra vez.';
+    }
+    return 'Não foi possível ligar ao servidor. Verifique a sua ligação e tente outra vez.';
   }
-  if (error.response.status === 429) {
-    return 'Demasiadas tentativas. Aguarde um minuto e tente novamente.';
-  }
-  return error.response.data?.message || fallback;
+
+  const { status, data } = error.response;
+  const own = typeof data?.message === 'string' ? data.message : '';
+
+  if (status === 429) return own || 'Demasiadas tentativas. Aguarde um minuto e tente outra vez.';
+  if (status === 413) return 'O ficheiro é demasiado grande para enviar.';
+  if (status >= 500) return own && !/exception|sql|stack|line \d/i.test(own) ? own : 'Ocorreu um erro no servidor. Tente outra vez daqui a pouco.';
+  if (own) return own;
+  if (status === 401) return 'A sua sessão terminou. Entre outra vez na sua conta.';
+  if (status === 403) return 'Não tem permissão para fazer isto.';
+  if (status === 404) return 'Não encontrámos o que procura.';
+  return fallback;
 }
 
 /** Erros de validação do Laravel: { campo: 'mensagem' } */

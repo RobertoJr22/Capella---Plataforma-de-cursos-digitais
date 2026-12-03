@@ -70,7 +70,7 @@ class LessonController extends Controller
             $user = auth('sanctum')->user();
 
             if (!$user) {
-                return response()->json(['message' => 'Unauthenticated.'], 401);
+                return response()->json(['message' => 'Entre na sua conta para ver esta aula.'], 401);
             }
 
             if (!$user->canAccessCourse($lesson->course)) {

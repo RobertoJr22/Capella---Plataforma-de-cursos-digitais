@@ -16,7 +16,7 @@ class RoleMiddleware
     public function handle(Request $request, Closure $next, ...$roles): Response
     {
         if (! in_array($request->user()->role, $roles)) {
-            return response()->json(['error' => 'Acesso negado'], 403);
+            return response()->json(['message' => 'Não tem permissão para fazer isto.'], 403);
         }
 
         return $next($request);
