@@ -26,7 +26,7 @@ class AuthController extends Controller
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
-            'role' => $data['role'] ?? 'student', // default student
+            'role' => 'student', // instrutores/admins são criados pelo admin (/api/admin/users)
         ]);
 
         $token = $user->createToken('auth_token')->plainTextToken;

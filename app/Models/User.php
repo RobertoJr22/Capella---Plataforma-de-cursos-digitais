@@ -67,12 +67,21 @@ class User extends Authenticatable
     }
 
     /**
+     * Pode gerir o curso (editar conteúdo, aulas, avisos)?
+     * Admin ou o instrutor dono do curso.
+     */
+    public function canManageCourse(Course $course): bool
+    {
+        return $this->isAdmin() || (int) $course->instructor_id === (int) $this->id;
+    }
+
+    /**
      * Pode ver o conteúdo (aulas) do curso?
-     * Admin, o instrutor dono do curso, ou estudante com matrícula enrolled/completed.
+     * Admin, o instrutor dono do curso, ou estudante com matrícula active/completed.
      */
     public function canAccessCourse(Course $course): bool
     {
-        if ($this->isAdmin() || (int) $course->instructor_id === (int) $this->id) {
+        if ($this->canManageCourse($course)) {
             return true;
         }
 
@@ -89,6 +98,16 @@ class User extends Authenticatable
         return $this->hasMany(Course::class, 'instructor_id');
     }
 
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    public function enrollments()
+    {
+        return $this->hasMany(Enrollment::class, 'student_id');
+    }
 
     // 🔹 Se for aluno: cursos nos quais está matriculado
     public function enrolledCourses()

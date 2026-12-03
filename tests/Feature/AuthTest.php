@@ -20,7 +20,7 @@ class AuthTest extends TestCase
         ], $overrides);
     }
 
-    public function test_register_defaults_to_student(): void
+    public function test_register_creates_a_student(): void
     {
         $this->postJson('/api/register', $this->payload())
             ->assertCreated()
@@ -28,20 +28,15 @@ class AuthTest extends TestCase
             ->assertJsonStructure(['access_token']);
     }
 
-    public function test_register_as_instructor_is_allowed(): void
+    public function test_register_ignores_requested_role(): void
     {
-        $this->postJson('/api/register', $this->payload(['role' => 'instructor']))
-            ->assertCreated()
-            ->assertJsonPath('user.role', 'instructor');
-    }
+        foreach (['admin', 'instructor'] as $i => $role) {
+            $this->postJson('/api/register', $this->payload(['email' => "ana{$i}@example.com", 'role' => $role]))
+                ->assertCreated()
+                ->assertJsonPath('user.role', 'student');
+        }
 
-    public function test_cannot_self_register_as_admin(): void
-    {
-        $this->postJson('/api/register', $this->payload(['role' => 'admin']))
-            ->assertUnprocessable()
-            ->assertJsonValidationErrors('role');
-
-        $this->assertDatabaseMissing('users', ['email' => 'ana@example.com']);
+        $this->assertSame(0, User::whereIn('role', ['admin', 'instructor'])->count());
     }
 
     public function test_login_and_me(): void

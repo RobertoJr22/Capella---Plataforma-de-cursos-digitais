@@ -16,7 +16,12 @@ return new class extends Migration
             $table->string('title');
             $table->text('description')->nullable();
             $table->foreignId('instructor_id')->constrained('users')->onDelete('restrict'); // FK user
-            $table->string('thumbnail')->nullable();
+            $table->string('thumbnail')->nullable(); // caminho no disco "public"
+            $table->string('slug')->unique(); // usado nos URLs da loja
+            $table->decimal('price', 12, 2)->default(0); // em Kz; 0 = curso gratuito (só o admin define)
+            // draft = em edição pelo instrutor; in_review = enviado para revisão; published = visível na loja
+            $table->enum('status', ['draft', 'in_review', 'published'])->default('draft');
+            $table->timestamp('published_at')->nullable();
             $table->timestamps();
         });
     }

@@ -13,10 +13,14 @@ return new class extends Migration
     {
         Schema::create('enrollments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('student_id')->constrained('users')->onDelete('cascade'); // FK user
+            // restrict: não apagar o histórico de quem comprou ao apagar um utilizador
+            $table->foreignId('student_id')->constrained('users')->onDelete('restrict'); // FK user
             $table->foreignId('course_id')->constrained('courses')->onDelete('restrict'); // FK course
-            $table->enum('status', ['pending', 'canceled', 'enrolled', 'completed'])->default('pending');
+            // A matrícula nasce já activa (curso grátis ou pagamento confirmado); o "pendente" vive na encomenda
+            $table->enum('status', ['active', 'completed', 'revoked'])->default('active');
+            $table->timestamp('completed_at')->nullable();
             $table->timestamps();
+            // order_id é adicionado na migration de orders (tabela criada depois)
 
             $table->unique(['student_id', 'course_id']); // evitar duplicar matrícula
         });

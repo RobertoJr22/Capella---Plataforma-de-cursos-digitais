@@ -16,9 +16,12 @@ return new class extends Migration
             $table->foreignId('course_id')->constrained('courses')->onDelete('cascade'); // FK course
             $table->string('title');
             $table->text('description')->nullable(); // descrição da aula
-            $table->string('video_url')->nullable(); // link do vídeo
-            $table->string('attachment')->nullable(); // PDF, slides etc
+            $table->string('video_url')->nullable(); // link externo do vídeo (YouTube/Vimeo), opcional
+            $table->string('video_path')->nullable(); // vídeo carregado (disco privado)
+            $table->string('attachment')->nullable(); // material carregado: PDF, slides etc (disco privado)
             $table->integer('order')->default(1); // ordem da aula
+            $table->boolean('is_preview')->default(false); // aula de amostra grátis
+
             $table->timestamps();
         });
     }

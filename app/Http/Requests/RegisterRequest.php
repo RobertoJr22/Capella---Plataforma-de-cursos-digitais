@@ -25,8 +25,7 @@ class RegisterRequest extends FormRequest
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
-            // Registo público só pode criar estudantes ou instrutores; admins são criados pelo seeder/admin
-            'role' => 'sometimes|in:student,instructor',
+            // Registo público cria sempre estudantes; instrutores e admins são criados pelo admin
         ];
     }
 }

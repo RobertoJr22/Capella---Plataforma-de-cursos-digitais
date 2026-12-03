@@ -2,146 +2,149 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Enrollment;
 use App\Models\Course;
+use App\Models\Enrollment;
+use App\Models\Lesson;
+use App\Models\LessonProgress;
+use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
+/**
+ * Matrículas = acesso a um curso.
+ * Cursos pagos: a matrícula é criada quando o admin confirma o pagamento (OrderController@approve).
+ * Cursos grátis: o estudante inscreve-se directamente (enrollFree).
+ */
 class EnrollmentController extends Controller
 {
     /**
-     * Listar matrículas
-     * - Admin e instrutor: todas as matrículas
-     * - Estudante: apenas as dele
+     * Listar matrículas com progresso
+     * - Admin: todas
+     * - Instrutor: alunos dos seus cursos
+     * - Estudante: as suas ("Os meus cursos")
      */
     public function index()
     {
         $user = Auth::user();
 
-        if ($user->role === 'admin') {
-            $enrollments = Enrollment::with(['student', 'course'])->get();
-        } elseif ($user->role === 'instructor') {
-            $enrollments = Enrollment::with(['student', 'course'])
-                ->whereHas('course', function ($query) use ($user) {
-                    $query->where('instructor_id', $user->id);
-                })->get();
+        $query = Enrollment::query()->latest();
+
+        if ($user->isAdmin()) {
+            $query->with(['student:id,name,email', 'course:id,title,slug']);
+        } elseif ($user->isInstructor()) {
+            $query->with(['student:id,name,email', 'course:id,title,slug'])
+                ->whereHas('course', fn ($q) => $q->where('instructor_id', $user->id));
         } else {
-            // estudante
-            $enrollments = Enrollment::with('course')
-                ->where('student_id', $user->id)
-                ->get();
+            $query->with('course.instructor:id,name')->where('student_id', $user->id);
         }
 
-        return response()->json($enrollments);
+        return response()->json($this->withProgress($query->get()));
     }
 
     /**
-     * Criar uma matrícula (estudante se inscreve em curso)
+     * 🎁 Inscrição num curso gratuito (estudante). Acesso imediato.
      */
-    public function store(Request $request)
+    public function enrollFree(string $courseId)
     {
         $user = Auth::user();
+        $course = Course::published()->findOrFail($courseId);
 
-        if ($user->role !== 'student') {
-            return response()->json(['message' => 'Apenas estudantes podem se matricular'], 403);
+        if (!$course->is_free) {
+            return response()->json(['message' => 'Este curso é pago. Faça a compra para obter acesso.'], 422);
         }
 
-        $request->validate([
-            'course_id' => 'required|exists:courses,id',
+        $existing = Enrollment::where('student_id', $user->id)->where('course_id', $course->id)->first();
+
+        if ($existing?->hasAccess()) {
+            return response()->json(['message' => 'Já está inscrito neste curso'], 400);
+        }
+
+        if ($existing) { // revoked
+            return response()->json(['message' => 'O seu acesso a este curso foi retirado. Contacte a organização.'], 403);
+        }
+
+        $enrollment = Enrollment::create([
+            'student_id' => $user->id,
+            'course_id' => $course->id,
+            'status' => Enrollment::STATUS_ACTIVE,
         ]);
 
-        // Verifica se já existe matrícula (a tabela tem unique student_id+course_id)
-        $existing = Enrollment::where('student_id', $user->id)
-            ->where('course_id', $request->course_id)
-            ->first();
-
-        if ($existing && $existing->status !== 'canceled') {
-            return response()->json(['message' => 'Já está matriculado neste curso'], 400);
-        }
-
-        if ($existing) {
-            // Matrícula cancelada anteriormente: reactiva como pendente
-            $existing->update(['status' => 'pending']);
-            $enrollment = $existing;
-        } else {
-            $enrollment = Enrollment::create([
-                'student_id' => $user->id,
-                'course_id' => $request->course_id,
-                'status' => 'pending',
-            ]);
-        }
-
         return response()->json([
-            'message' => 'Matrícula criada com sucesso!',
-            'enrollment' => $enrollment
+            'message' => 'Inscrição efectuada com sucesso!',
+            'enrollment' => $enrollment,
         ], 201);
     }
 
     /**
-     * Cancelar matrícula (apenas se estiver pendente)
-     */
-    public function cancel($id)
-    {
-        $user = Auth::user();
-        $enrollment = Enrollment::findOrFail($id);
-
-        if ($user->id !== $enrollment->student_id && $user->role !== 'admin') {
-            return response()->json(['message' => 'Sem permissão'], 403);
-        }
-
-        if ($enrollment->status !== 'pending') {
-            return response()->json(['message' => 'Não é possível cancelar uma matrícula já confirmada'], 400);
-        }
-
-        // 🔹 Apenas marca como cancelada, não apaga
-        $enrollment->update(['status' => 'canceled']);
-
-        return response()->json(['message' => 'Matrícula cancelada com sucesso']);
-    }
-
-
-    /**
-     * Atualizar status (admin ou instrutor)
+     * Atualizar estado (admin): active, completed ou revoked (retirar acesso).
      */
     public function updateStatus(Request $request, $id)
     {
-        $user = Auth::user();
         $enrollment = Enrollment::findOrFail($id);
 
-        if (!in_array($user->role, ['admin', 'instructor'])) {
-            return response()->json(['message' => 'Sem permissão para alterar status'], 403);
-        }
-
-        $request->validate([
-            'status' => 'required|in:pending,enrolled,completed',
+        $data = $request->validate([
+            'status' => 'required|in:' . implode(',', Enrollment::STATUSES),
         ]);
 
-        // Se for instrutor, só pode alterar status dos cursos dele
-        if ($user->role === 'instructor') {
-            if ($enrollment->course->instructor_id !== $user->id) {
-                return response()->json(['message' => 'Você não pode alterar matrículas de outro instrutor'], 403);
-            }
-        }
-
-        $enrollment->update(['status' => $request->status]);
+        $enrollment->status = $data['status'];
+        $enrollment->completed_at = $data['status'] === Enrollment::STATUS_COMPLETED
+            ? ($enrollment->completed_at ?? now())
+            : null;
+        $enrollment->save();
 
         return response()->json(['message' => 'Status atualizado com sucesso', 'enrollment' => $enrollment]);
     }
 
     /**
-     * Excluir matrícula (apenas admin)
+     * Excluir matrícula (admin). Matrículas ligadas a pagamentos devem ser revogadas, não apagadas.
      */
     public function destroy($id)
     {
-        $user = Auth::user();
+        $enrollment = Enrollment::findOrFail($id);
 
-        if ($user->role !== 'admin') {
-            return response()->json(['message' => 'Apenas administradores podem remover matrículas'], 403);
+        if ($enrollment->order_id) {
+            return response()->json([
+                'message' => 'Esta matrícula está ligada a um pagamento. Use o estado "revoked" para retirar o acesso.',
+            ], 400);
         }
 
-        $enrollment = Enrollment::findOrFail($id);
         $enrollment->delete();
 
         return response()->json(['message' => 'Matrícula excluída com sucesso']);
+    }
+
+    /**
+     * Acrescenta total_lessons, completed_lessons e progress_percent a cada matrícula.
+     */
+    private function withProgress(Collection $enrollments): Collection
+    {
+        if ($enrollments->isEmpty()) {
+            return $enrollments;
+        }
+
+        $courseIds = $enrollments->pluck('course_id')->unique();
+
+        $totals = Lesson::whereIn('course_id', $courseIds)
+            ->selectRaw('course_id, count(*) as total')
+            ->groupBy('course_id')
+            ->pluck('total', 'course_id');
+
+        $done = LessonProgress::query()
+            ->join('lessons', 'lessons.id', '=', 'lesson_progress.lesson_id')
+            ->whereIn('lesson_progress.user_id', $enrollments->pluck('student_id')->unique())
+            ->whereIn('lessons.course_id', $courseIds)
+            ->selectRaw('lesson_progress.user_id as user_id, lessons.course_id as course_id, count(*) as total')
+            ->groupBy('lesson_progress.user_id', 'lessons.course_id')
+            ->get()
+            ->keyBy(fn ($row) => $row->user_id . '-' . $row->course_id);
+
+        return $enrollments->each(function (Enrollment $e) use ($totals, $done) {
+            $total = (int) ($totals[$e->course_id] ?? 0);
+            $completed = (int) ($done[$e->student_id . '-' . $e->course_id]->total ?? 0);
+
+            $e->setAttribute('total_lessons', $total);
+            $e->setAttribute('completed_lessons', $completed);
+            $e->setAttribute('progress_percent', $total > 0 ? (int) round($completed * 100 / $total) : 0);
+        });
     }
 }
