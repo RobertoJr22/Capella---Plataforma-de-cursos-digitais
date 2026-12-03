@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ContactMessage;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Order;
@@ -37,6 +38,7 @@ class DashboardController extends Controller
                 'completed' => Enrollment::where('status', Enrollment::STATUS_COMPLETED)->count(),
             ],
             'unanswered_questions' => Question::doesntHave('answers')->count(),
+            'new_contact_messages' => ContactMessage::where('status', 'new')->count(),
         ]);
     }
 }

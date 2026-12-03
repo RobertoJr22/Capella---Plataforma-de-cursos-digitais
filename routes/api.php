@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\LessonController;
@@ -38,6 +39,10 @@ Route::get('courses', [CourseController::class, 'index']);
 Route::get('courses/{course}', [CourseController::class, 'show']); // id ou slug
 Route::get('lessons/{id}', [LessonController::class, 'show']);     // amostras são públicas
 Route::get('payment-methods', [OrderController::class, 'paymentMethods']);
+
+// ✉️ Fale connosco (público)
+Route::get('contact/subjects', [ContactController::class, 'subjects']);
+Route::post('contact', [ContactController::class, 'store'])->middleware('throttle:5,1');
 
 // 🎬 Vídeos/materiais através de URL assinado e temporário (gerado em lessons/{id})
 Route::get('lessons/{lesson}/media/{type}', [LessonController::class, 'media'])
@@ -124,6 +129,9 @@ Route::middleware('auth:sanctum')->group(function () {
     // 👥 Administração de contas
     Route::middleware('role:admin')->prefix('admin')->group(function () {
         Route::get('stats', AdminDashboardController::class);
+        Route::get('contact-messages', [ContactController::class, 'index']);
+        Route::get('contact-messages/{contactMessage}', [ContactController::class, 'show']);
+        Route::put('contact-messages/{contactMessage}', [ContactController::class, 'update']);
         Route::get('users', [AdminUserController::class, 'index']);
         Route::post('users', [AdminUserController::class, 'store']);
         Route::put('users/{user}', [AdminUserController::class, 'update']);
