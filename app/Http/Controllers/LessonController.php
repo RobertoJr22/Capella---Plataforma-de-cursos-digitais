@@ -20,7 +20,7 @@ class LessonController extends Controller
     private const ATTACHMENT_RULES = 'nullable|file|mimes:pdf,zip,ppt,pptx,doc,docx,xls,xlsx,txt,png,jpg,jpeg|max:51200'; // 50 MB
 
     /**
-     * 📋 Lista as aulas a que o utilizador tem acesso.
+     * Lista as aulas a que o utilizador tem acesso.
      * - Admin: todas
      * - Instrutor: aulas dos seus cursos
      * - Estudante: aulas dos cursos onde tem matrícula activa/concluída
@@ -51,7 +51,7 @@ class LessonController extends Controller
     }
 
     /**
-     * 👀 Mostra uma aula com os links do vídeo/material.
+     * Mostra uma aula com os links do vídeo/material.
      * Aulas de amostra (is_preview) de cursos publicados são públicas;
      * as restantes exigem login e acesso ao curso.
      */
@@ -82,7 +82,7 @@ class LessonController extends Controller
     }
 
     /**
-     * 🧱 Cria uma aula (instrutor dono do curso ou admin). Pedido multipart para enviar ficheiros.
+     * Cria uma aula (instrutor dono do curso ou admin). Pedido multipart para enviar ficheiros.
      */
     public function store(Request $request)
     {
@@ -126,7 +126,7 @@ class LessonController extends Controller
     }
 
     /**
-     * ✏️ Atualiza uma aula. Com ficheiros: POST multipart com _method=PUT.
+     * Atualiza uma aula. Com ficheiros: POST multipart com _method=PUT.
      * remove_video=1 / remove_attachment=1 apagam os ficheiros actuais.
      */
     public function update(Request $request, $id)
@@ -178,7 +178,7 @@ class LessonController extends Controller
     }
 
     /**
-     * ❌ Exclui uma aula (instrutor dono do curso ou admin).
+     * Exclui uma aula (instrutor dono do curso ou admin).
      */
     public function destroy($id)
     {
@@ -200,7 +200,7 @@ class LessonController extends Controller
     }
 
     /**
-     * 🎬 Entrega o vídeo/material através de um URL assinado e temporário (ver Lesson::mediaUrls).
+     * Entrega o vídeo/material através de um URL assinado e temporário (ver Lesson::mediaUrls).
      * O vídeo é servido com suporte a "Range" para o leitor poder avançar/recuar.
      */
     public function media(Request $request, Lesson $lesson, string $type)

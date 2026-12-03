@@ -2,7 +2,7 @@
 
 namespace App\Notifications;
 
-/** 👋 Estudante: conta criada pelo registo público. */
+/** Estudante: conta criada pelo registo público. */
 class WelcomeNotification extends AppNotification
 {
     public function type(): string { return 'welcome'; }

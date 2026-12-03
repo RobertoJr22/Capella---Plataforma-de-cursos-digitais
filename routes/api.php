@@ -17,7 +17,7 @@ use App\Http\Controllers\QuestionController;
 
 /*
 |--------------------------------------------------------------------------
-| API Routes — KAPELLA (plataforma de venda de cursos)
+| API Routes: KAPELLA (plataforma de venda de cursos)
 |--------------------------------------------------------------------------
 | Papéis:
 |  - student:    compra/inscreve-se em cursos, assiste às aulas, faz perguntas
@@ -26,7 +26,7 @@ use App\Http\Controllers\QuestionController;
 |--------------------------------------------------------------------------
 */
 
-// 🔐 Autenticação pública (o registo cria sempre estudantes)
+// Autenticação pública (o registo cria sempre estudantes)
 // throttle: limita tentativas por minuto (protege contra força bruta e spam de emails)
 Route::middleware('throttle:20,1')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
@@ -35,43 +35,43 @@ Route::middleware('throttle:20,1')->group(function () {
     Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 });
 
-// 🛒 Loja (público; com token mostra também a matrícula/encomenda do utilizador)
+// Loja (público; com token mostra também a matrícula/encomenda do utilizador)
 Route::get('courses', [CourseController::class, 'index']);
 Route::get('courses/{course}', [CourseController::class, 'show']); // id ou slug
 Route::get('lessons/{id}', [LessonController::class, 'show']);     // amostras são públicas
 Route::get('payment-methods', [OrderController::class, 'paymentMethods']);
 
-// 🏛️ Portfólio do atelier (público)
+// Portfólio do atelier (público)
 Route::get('portfolio', [ProjectController::class, 'index']);
 Route::get('portfolio/{slug}', [ProjectController::class, 'show']);
 
-// ✉️ Fale connosco (público)
+// Fale connosco (público)
 Route::get('contact/subjects', [ContactController::class, 'subjects']);
 Route::post('contact', [ContactController::class, 'store'])->middleware('throttle:5,1');
 
-// 🎬 Vídeos/materiais através de URL assinado e temporário (gerado em lessons/{id})
+// Vídeos/materiais através de URL assinado e temporário (gerado em lessons/{id})
 Route::get('lessons/{lesson}/media/{type}', [LessonController::class, 'media'])
     ->whereIn('type', ['video', 'attachment'])
     ->middleware('signed')
     ->name('lessons.media');
 
-// 🔒 Rotas protegidas por autenticação
+// Rotas protegidas por autenticação
 Route::middleware('auth:sanctum')->group(function () {
 
-    // 👤 Sessão do usuário
+    // Sessão do usuário
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
     Route::put('/me', [AuthController::class, 'updateProfile']);
     Route::put('/me/password', [AuthController::class, 'changePassword']);
 
-    // 🔔 Notificações
+    // Notificações
     Route::get('notifications', [NotificationController::class, 'index']);
     Route::get('notifications/unread-count', [NotificationController::class, 'unreadCount']);
     Route::post('notifications/read-all', [NotificationController::class, 'markAllAsRead']);
     Route::post('notifications/{id}/read', [NotificationController::class, 'markAsRead']);
     Route::delete('notifications/{id}', [NotificationController::class, 'destroy']);
 
-    // 🎓 Gestão de cursos (instrutor: os seus; admin: todos)
+    // Gestão de cursos (instrutor: os seus; admin: todos)
     Route::middleware('role:instructor,admin')->group(function () {
         Route::get('manage/courses', [CourseController::class, 'manage']);
         Route::post('courses', [CourseController::class, 'store']);
@@ -86,7 +86,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('courses/{id}', [CourseController::class, 'destroy']);
     });
 
-    // 🎥 Aulas
+    // Aulas
     Route::get('lessons', [LessonController::class, 'index']);
     Route::middleware('role:instructor,admin')->group(function () {
         Route::post('lessons', [LessonController::class, 'store']);
@@ -94,30 +94,30 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('lessons/{id}', [LessonController::class, 'destroy']);
     });
 
-    // ✔️ Progresso
+    // Progresso
     Route::get('courses/{course}/progress', [LessonProgressController::class, 'show']);
     Route::post('lessons/{id}/complete', [LessonProgressController::class, 'complete']);
     Route::delete('lessons/{id}/complete', [LessonProgressController::class, 'uncomplete']);
 
-    // ❓ Dúvidas
+    // Dúvidas
     Route::get('lessons/{id}/questions', [QuestionController::class, 'index']);
     Route::post('lessons/{id}/questions', [QuestionController::class, 'store']);
     Route::post('questions/{id}/answers', [QuestionController::class, 'answer']);
     Route::delete('questions/{id}', [QuestionController::class, 'destroy']);
     Route::delete('answers/{id}', [QuestionController::class, 'destroyAnswer']);
 
-    // 📢 Avisos
+    // Avisos
     Route::get('courses/{course}/announcements', [AnnouncementController::class, 'index']);
     Route::post('courses/{course}/announcements', [AnnouncementController::class, 'store'])->middleware('role:instructor,admin');
     Route::delete('announcements/{id}', [AnnouncementController::class, 'destroy'])->middleware('role:instructor,admin');
 
-    // 🧾 Matrículas
+    // Matrículas
     Route::get('enrollments', [EnrollmentController::class, 'index']);
     Route::post('courses/{course}/enroll', [EnrollmentController::class, 'enrollFree'])->middleware('role:student');
     Route::put('enrollments/{id}/status', [EnrollmentController::class, 'updateStatus'])->middleware('role:admin');
     Route::delete('enrollments/{id}', [EnrollmentController::class, 'destroy'])->middleware('role:admin');
 
-    // 💳 Encomendas (compra de cursos pagos)
+    // Encomendas (compra de cursos pagos)
     Route::get('orders', [OrderController::class, 'index']);
     Route::post('orders', [OrderController::class, 'store'])->middleware('role:student');
     Route::get('orders/{id}', [OrderController::class, 'show']);
@@ -131,7 +131,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('orders/{id}/invoice', [OrderController::class, 'attachInvoice']);
     });
 
-    // 👥 Administração de contas
+    // Administração de contas
     Route::middleware('role:admin')->prefix('admin')->group(function () {
         Route::get('stats', AdminDashboardController::class);
         Route::get('contact-messages', [ContactController::class, 'index']);

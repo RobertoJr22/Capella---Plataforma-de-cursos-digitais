@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Order;
 
-/** 🚫 Estudante: a organização cancelou a sua encomenda. */
+/** Estudante: a organização cancelou a sua encomenda. */
 class OrderCanceledNotification extends AppNotification
 {
     public function __construct(private Order $order) {}

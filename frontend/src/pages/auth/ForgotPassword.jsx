@@ -29,7 +29,7 @@ export default function ForgotPassword() {
     <AuthLayout
       title="Recuperar acesso"
       subtitle="Indique o seu email e enviamos um link para criar uma nova palavra-passe."
-      footer={<Link to="/login">← Voltar a entrar</Link>}
+      footer={<Link to="/login">Voltar a entrar</Link>}
     >
       {sent ? (
         <div className="success-panel">

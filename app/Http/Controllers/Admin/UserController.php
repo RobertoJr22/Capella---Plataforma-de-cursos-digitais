@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 /**
- * 👥 Gestão de contas pelo admin (é aqui que se criam instrutores e outros admins).
+ * Gestão de contas pelo admin (é aqui que se criam instrutores e outros admins).
  */
 class UserController extends Controller
 {

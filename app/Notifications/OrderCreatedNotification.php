@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Order;
 
-/** 🛒 Estudante: encomenda criada, com os dados para pagar. */
+/** Estudante: encomenda criada, com os dados para pagar. */
 class OrderCreatedNotification extends AppNotification
 {
     public function __construct(private Order $order) {}

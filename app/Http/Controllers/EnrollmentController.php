@@ -50,7 +50,7 @@ class EnrollmentController extends Controller
     }
 
     /**
-     * 🎁 Inscrição num curso gratuito (estudante). Acesso imediato.
+     * Inscrição num curso gratuito (estudante). Acesso imediato.
      */
     public function enrollFree(string $courseId)
     {

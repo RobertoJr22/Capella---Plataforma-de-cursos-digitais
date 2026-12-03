@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Question;
 
-/** ❓ Instrutor: um aluno fez uma pergunta numa aula do seu curso. */
+/** Instrutor: um aluno fez uma pergunta numa aula do seu curso. */
 class NewQuestionNotification extends AppNotification
 {
     public function __construct(private Question $question) {}

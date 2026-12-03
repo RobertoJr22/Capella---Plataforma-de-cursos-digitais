@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Course;
 
-/** 📨 Admin: instrutor enviou um curso para revisão. */
+/** Admin: instrutor enviou um curso para revisão. */
 class CourseSubmittedNotification extends AppNotification
 {
     public function __construct(private Course $course) {}

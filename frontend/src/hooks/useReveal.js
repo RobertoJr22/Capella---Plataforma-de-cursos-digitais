@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 /**
  * Anima a entrada dos elementos com a classe .reveal quando aparecem no ecrã.
- * Aplica-se ao contentor devolvido (ref) e a todos os .reveal lá dentro —
+ * Aplica-se ao contentor devolvido (ref) e a todos os .reveal lá dentro,
  * incluindo os que surgem mais tarde (ex.: cursos carregados da API).
  */
 export default function useReveal() {

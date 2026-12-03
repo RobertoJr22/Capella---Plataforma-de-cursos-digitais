@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use App\Models\ContactMessage;
 
-/** ✉️ Admin: novo pedido pelo "Fale connosco". */
+/** Admin: novo pedido pelo "Fale connosco". */
 class NewContactMessageNotification extends AppNotification
 {
     public function __construct(private ContactMessage $contact) {}

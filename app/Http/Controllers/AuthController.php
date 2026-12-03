@@ -89,7 +89,7 @@ class AuthController extends Controller
     }
 
     /**
-     * ✏️ Atualizar o próprio perfil (nome, email)
+     * Atualizar o próprio perfil (nome, email)
      */
     public function updateProfile(Request $request)
     {
@@ -106,7 +106,7 @@ class AuthController extends Controller
     }
 
     /**
-     * 🔑 Alterar a palavra-passe (exige a actual). Termina as outras sessões.
+     * Alterar a palavra-passe (exige a actual). Termina as outras sessões.
      */
     public function changePassword(Request $request)
     {
@@ -132,7 +132,7 @@ class AuthController extends Controller
     }
 
     /**
-     * 📧 "Esqueci-me da palavra-passe": envia email com link para o frontend.
+     * "Esqueci-me da palavra-passe": envia email com link para o frontend.
      * A resposta é sempre a mesma, para não revelar que emails existem.
      */
     public function forgotPassword(Request $request)
@@ -147,7 +147,7 @@ class AuthController extends Controller
     }
 
     /**
-     * 🔁 Redefinir a palavra-passe com o token recebido por email.
+     * Redefinir a palavra-passe com o token recebido por email.
      */
     public function resetPassword(Request $request)
     {

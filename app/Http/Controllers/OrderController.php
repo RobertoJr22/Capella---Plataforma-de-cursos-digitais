@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * 🧾 Encomendas de cursos pagos (fase 1: confirmação manual pelo admin).
+ * Encomendas de cursos pagos (fase 1: confirmação manual pelo admin).
  * Ver o fluxo de estados em App\Models\Order.
  */
 class OrderController extends Controller
@@ -54,7 +54,7 @@ class OrderController extends Controller
     }
 
     /**
-     * 🛒 Estudante inicia a compra de um curso pago.
+     * Estudante inicia a compra de um curso pago.
      */
     public function store(Request $request)
     {
@@ -130,7 +130,7 @@ class OrderController extends Controller
     }
 
     /**
-     * 📎 Estudante envia o comprovativo de pagamento (multipart: proof).
+     * Estudante envia o comprovativo de pagamento (multipart: proof).
      */
     public function uploadProof(Request $request, $id)
     {
@@ -198,7 +198,7 @@ class OrderController extends Controller
     }
 
     /**
-     * ✅ Admin confirma o pagamento → matrícula activa.
+     * Admin confirma o pagamento → matrícula activa.
      */
     public function approve($id)
     {
@@ -240,7 +240,7 @@ class OrderController extends Controller
     }
 
     /**
-     * ❌ Admin rejeita o comprovativo (o estudante pode enviar outro).
+     * Admin rejeita o comprovativo (o estudante pode enviar outro).
      */
     public function reject(Request $request, $id)
     {
@@ -265,7 +265,7 @@ class OrderController extends Controller
     }
 
     /**
-     * 🧾 Admin regista a fatura oficial (emitida em software certificado), com PDF opcional.
+     * Admin regista a fatura oficial (emitida em software certificado), com PDF opcional.
      */
     public function attachInvoice(Request $request, $id)
     {

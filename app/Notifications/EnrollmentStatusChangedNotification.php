@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Enrollment;
 
-/** 🔐 Estudante: o admin retirou, devolveu ou concluiu o acesso a um curso. */
+/** Estudante: o admin retirou, devolveu ou concluiu o acesso a um curso. */
 class EnrollmentStatusChangedNotification extends AppNotification
 {
     public function __construct(private Enrollment $enrollment) {}

@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Announcement;
 
-/** 📢 Estudantes do curso: novo aviso do instrutor. */
+/** Estudantes do curso: novo aviso do instrutor. */
 class NewAnnouncementNotification extends AppNotification
 {
     public function __construct(private Announcement $announcement) {}

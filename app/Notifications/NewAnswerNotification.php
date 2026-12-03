@@ -5,7 +5,7 @@ namespace App\Notifications;
 use App\Models\Answer;
 
 /**
- * 💬 Nova resposta numa discussão:
+ * Nova resposta numa discussão:
  *  - autor da pergunta: "X respondeu à sua pergunta"
  *  - quem já participou / instrutor do curso: "X respondeu numa discussão que acompanha"
  */

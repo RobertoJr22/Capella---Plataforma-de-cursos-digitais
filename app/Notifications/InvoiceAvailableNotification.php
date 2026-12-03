@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Order;
 
-/** 🧾 Estudante: fatura disponível. */
+/** Estudante: fatura disponível. */
 class InvoiceAvailableNotification extends AppNotification
 {
     public function __construct(private Order $order) {}

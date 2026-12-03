@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Order;
 
-/** ✅ Estudante: pagamento confirmado, já tem acesso ao curso. */
+/** Estudante: pagamento confirmado, já tem acesso ao curso. */
 class OrderApprovedNotification extends AppNotification
 {
     public function __construct(private Order $order) {}

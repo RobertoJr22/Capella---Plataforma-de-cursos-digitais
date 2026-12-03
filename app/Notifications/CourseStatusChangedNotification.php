@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Course;
 
-/** 📣 Instrutor: o admin publicou ou retirou da loja um curso seu. */
+/** Instrutor: o admin publicou ou retirou da loja um curso seu. */
 class CourseStatusChangedNotification extends AppNotification
 {
     public function __construct(private Course $course) {}

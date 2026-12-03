@@ -61,7 +61,7 @@ export default function MyCourses() {
               <strong>{o.course?.title}</strong>:{' '}
               {o.status === 'awaiting_payment' && 'aguarda o seu pagamento e comprovativo.'}
               {o.status === 'under_review' && 'estamos a verificar o seu pagamento.'}
-              {o.status === 'rejected' && 'o comprovativo foi rejeitado. Envie um novo.'} Ver encomenda →
+              {o.status === 'rejected' && 'o comprovativo foi rejeitado. Envie um novo.'} Ver encomenda
             </span>
           </Link>
         ))}

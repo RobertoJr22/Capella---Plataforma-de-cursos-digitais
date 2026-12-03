@@ -27,7 +27,7 @@ class CourseController extends Controller
     ];
 
     /**
-     * 🛒 Loja: cursos publicados (público). Filtros: ?q=texto, ?free=1, ?per_page=
+     * Loja: cursos publicados (público). Filtros: ?q=texto, ?free=1, ?per_page=
      */
     public function index(Request $request)
     {
@@ -41,7 +41,7 @@ class CourseController extends Controller
     }
 
     /**
-     * 📄 Detalhes de um curso por id ou slug (público).
+     * Detalhes de um curso por id ou slug (público).
      * Rascunhos só são visíveis para o instrutor dono e para o admin.
      * Se o pedido trouxer token, inclui a matrícula e a encomenda em aberto do utilizador.
      */
@@ -76,7 +76,7 @@ class CourseController extends Controller
     }
 
     /**
-     * 🗂️ Painel: cursos que o utilizador gere (instrutor: os seus; admin: todos). Filtro ?status=
+     * Painel: cursos que o utilizador gere (instrutor: os seus; admin: todos). Filtro ?status=
      */
     public function manage(Request $request)
     {
@@ -91,7 +91,7 @@ class CourseController extends Controller
     }
 
     /**
-     * ➕ Criar curso (instrutor ou admin). Começa sempre como rascunho.
+     * Criar curso (instrutor ou admin). Começa sempre como rascunho.
      * Só o admin pode definir o preço e escolher o instrutor.
      */
     public function store(Request $request)
@@ -132,7 +132,7 @@ class CourseController extends Controller
     }
 
     /**
-     * ✏️ Atualizar curso. Instrutor dono: título, descrição, imagem. Admin: também preço e instrutor.
+     * Atualizar curso. Instrutor dono: título, descrição, imagem. Admin: também preço e instrutor.
      * Nota: com upload de imagem, o frontend deve enviar POST com _method=PUT (multipart).
      */
     public function update(Request $request, string $id)
@@ -181,7 +181,7 @@ class CourseController extends Controller
     }
 
     /**
-     * 📨 Instrutor envia o rascunho para revisão do admin.
+     * Instrutor envia o rascunho para revisão do admin.
      */
     public function submit(string $id)
     {
@@ -210,7 +210,7 @@ class CourseController extends Controller
     }
 
     /**
-     * ✅ Admin publica o curso (fica visível e à venda). Pode definir o preço no mesmo pedido.
+     * Admin publica o curso (fica visível e à venda). Pode definir o preço no mesmo pedido.
      */
     public function publish(Request $request, string $id)
     {
@@ -236,7 +236,7 @@ class CourseController extends Controller
     }
 
     /**
-     * ↩️ Admin retira o curso da loja (volta a rascunho). Quem já comprou mantém o acesso.
+     * Admin retira o curso da loja (volta a rascunho). Quem já comprou mantém o acesso.
      */
     public function unpublish(string $id)
     {
@@ -252,7 +252,7 @@ class CourseController extends Controller
     }
 
     /**
-     * ❌ Remover curso (somente admin), apenas se nunca teve matrículas nem encomendas.
+     * Remover curso (somente admin), apenas se nunca teve matrículas nem encomendas.
      */
     public function destroy(string $id)
     {

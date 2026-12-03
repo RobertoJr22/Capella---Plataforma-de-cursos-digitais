@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 /**
- * 🔔 Sininho de notificações do utilizador autenticado.
+ * Sininho de notificações do utilizador autenticado.
  * Cada notificação: { id, type, data: { type, title, message, action_url, ...ids }, read_at, created_at }
  */
 class NotificationController extends Controller

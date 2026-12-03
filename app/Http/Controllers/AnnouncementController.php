@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
 
 /**
- * 📢 Avisos do instrutor/admin para os alunos de um curso.
+ * Avisos do instrutor/admin para os alunos de um curso.
  */
 class AnnouncementController extends Controller
 {

@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Order;
 
-/** ❌ Estudante: comprovativo rejeitado (pode enviar outro). */
+/** Estudante: comprovativo rejeitado (pode enviar outro). */
 class OrderRejectedNotification extends AppNotification
 {
     public function __construct(private Order $order) {}

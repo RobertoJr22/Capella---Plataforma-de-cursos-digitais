@@ -66,7 +66,7 @@ class Lesson extends Model
         ];
     }
 
-    // 🔹 Pertence a um curso
+    // Pertence a um curso
     public function course()
     {
         return $this->belongsTo(Course::class);

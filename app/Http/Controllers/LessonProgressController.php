@@ -10,7 +10,7 @@ use App\Notifications\CourseCompletedNotification;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * ✔️ Progresso do estudante: marcar aulas como concluídas.
+ * Progresso do estudante: marcar aulas como concluídas.
  * Quando todas as aulas estão concluídas, a matrícula passa a "completed".
  */
 class LessonProgressController extends Controller

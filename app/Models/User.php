@@ -92,7 +92,7 @@ class User extends Authenticatable
     }
 
 
-    // 🔹 Se for formador: cursos que ele ministra
+    // Se for formador: cursos que ele ministra
     public function courses()
     {
         return $this->hasMany(Course::class, 'instructor_id');
@@ -109,7 +109,7 @@ class User extends Authenticatable
         return $this->hasMany(Enrollment::class, 'student_id');
     }
 
-    // 🔹 Se for aluno: cursos nos quais está matriculado
+    // Se for aluno: cursos nos quais está matriculado
     public function enrolledCourses()
     {
         return $this->belongsToMany(Course::class, 'enrollments', 'student_id', 'course_id')

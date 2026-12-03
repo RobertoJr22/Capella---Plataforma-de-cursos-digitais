@@ -91,13 +91,13 @@ class Course extends Model
 
     // ── Relações ──────────────────────────────────────────
 
-    // 🔹 O formador do curso
+    // O formador do curso
     public function instructor()
     {
         return $this->belongsTo(User::class, 'instructor_id');
     }
 
-    // 🔹 Estudantes matriculados neste curso
+    // Estudantes matriculados neste curso
     public function students()
     {
         return $this->belongsToMany(User::class, 'enrollments', 'course_id', 'student_id')
@@ -120,7 +120,7 @@ class Course extends Model
         return $this->hasMany(Announcement::class);
     }
 
-    // 🔹 Aulas do curso
+    // Aulas do curso
     public function lessons()
     {
         return $this->hasMany(Lesson::class)->orderBy('order');

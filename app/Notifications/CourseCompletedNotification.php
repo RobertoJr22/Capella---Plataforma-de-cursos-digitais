@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Course;
 
-/** 🎉 Estudante: concluiu todas as aulas de um curso. */
+/** Estudante: concluiu todas as aulas de um curso. */
 class CourseCompletedNotification extends AppNotification
 {
     public function __construct(private Course $course) {}

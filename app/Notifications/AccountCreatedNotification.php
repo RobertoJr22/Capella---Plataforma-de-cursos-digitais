@@ -2,7 +2,7 @@
 
 namespace App\Notifications;
 
-/** 👤 Qualquer perfil: conta criada pelo admin (ex.: novo instrutor). A palavra-passe nunca vai no email. */
+/** Qualquer perfil: conta criada pelo admin (ex.: novo instrutor). A palavra-passe nunca vai no email. */
 class AccountCreatedNotification extends AppNotification
 {
     private const ROLE_LABELS = ['student' => 'estudante', 'instructor' => 'instrutor', 'admin' => 'administrador'];

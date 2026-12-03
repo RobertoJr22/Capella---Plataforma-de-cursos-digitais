@@ -11,7 +11,7 @@ use App\Models\Question;
 use App\Models\User;
 
 /**
- * 📊 Números para o painel do admin.
+ * Números para o painel do admin.
  */
 class DashboardController extends Controller
 {

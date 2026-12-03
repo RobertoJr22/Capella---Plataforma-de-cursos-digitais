@@ -65,7 +65,7 @@ export default function Dashboard() {
       <section className="stack">
         <h2 className="h3">Para tratar</h2>
         {todos === 0 ? (
-          <p className="muted">Está tudo em dia. 🎉</p>
+          <p className="muted">Está tudo em dia.</p>
         ) : (
           <div className="todos">
             <Todo to="/admin/orders?status=under_review" count={s.orders.under_review}>

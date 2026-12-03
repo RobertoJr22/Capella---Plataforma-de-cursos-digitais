@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rule;
 
 /**
- * ✉️ "Fale connosco": formulário público + caixa de pedidos no painel do admin.
+ * "Fale connosco": formulário público + caixa de pedidos no painel do admin.
  */
 class ContactController extends Controller
 {

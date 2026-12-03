@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Enrollment;
 
-/** 🙋 Instrutor: novo aluno num curso seu (só no sininho). */
+/** Instrutor: novo aluno num curso seu (só no sininho). */
 class NewEnrollmentNotification extends AppNotification
 {
     protected bool $mail = false;

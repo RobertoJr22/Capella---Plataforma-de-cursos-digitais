@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
 
 /**
- * ❓ Dúvidas por aula. Quem tem acesso ao curso pode perguntar e responder;
+ * Dúvidas por aula. Quem tem acesso ao curso pode perguntar e responder;
  * o instrutor do curso vê as dúvidas sem resposta no seu painel (manage).
  */
 class QuestionController extends Controller

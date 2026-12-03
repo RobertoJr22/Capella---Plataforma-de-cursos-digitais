@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Lesson;
 
-/** 🎬 Estudantes do curso: nova aula disponível (só no sininho). */
+/** Estudantes do curso: nova aula disponível (só no sininho). */
 class NewLessonNotification extends AppNotification
 {
     protected bool $mail = false;
