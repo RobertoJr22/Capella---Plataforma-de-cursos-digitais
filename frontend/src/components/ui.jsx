@@ -55,7 +55,7 @@ export function PageLoading() {
   );
 }
 
-export function Modal({ title, onClose, children }) {
+export function Modal({ title, onClose, children, variant = 'dark' }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
@@ -68,7 +68,7 @@ export function Modal({ title, onClose, children }) {
 
   return (
     <div className="modal" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal__dialog" role="dialog" aria-modal="true" aria-label={title}>
+      <div className={`modal__dialog modal__dialog--${variant}`} role="dialog" aria-modal="true" aria-label={title}>
         <div className="modal__head">
           <strong>{title}</strong>
           <button type="button" className="modal__close" onClick={onClose} aria-label="Fechar" autoFocus>

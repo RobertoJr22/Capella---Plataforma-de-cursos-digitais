@@ -12,7 +12,15 @@ import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 import ForgotPassword from './pages/auth/ForgotPassword';
 import ResetPassword from './pages/auth/ResetPassword';
-import NotFound, { ComingSoon } from './pages/NotFound';
+import NotFound from './pages/NotFound';
+import PanelLayout from './components/PanelLayout';
+import ManageCourses from './pages/panel/ManageCourses';
+import CourseEditor from './pages/panel/CourseEditor';
+import QuestionsInbox from './pages/panel/QuestionsInbox';
+import Dashboard from './pages/admin/Dashboard';
+import AdminOrders, { AdminOrderDetail } from './pages/admin/AdminOrders';
+import Users from './pages/admin/Users';
+import ContactMessages, { ContactMessageDetail } from './pages/admin/ContactMessages';
 import Checkout from './pages/student/Checkout';
 import Orders from './pages/student/Orders';
 import OrderDetail from './pages/student/OrderDetail';
@@ -56,11 +64,26 @@ export default function App() {
               <Route path="my-courses" element={<MyCourses />} />
               <Route path="checkout/:slug" element={<Checkout />} />
             </Route>
+            {/* Painéis */}
             <Route element={<ProtectedRoute roles={['instructor', 'admin']} />}>
-              <Route path="instructor/*" element={<ComingSoon title="Painel do instrutor" />} />
+              <Route path="instructor" element={<PanelLayout />}>
+                <Route index element={<ManageCourses />} />
+                <Route path="courses/:id/:tab?" element={<CourseEditor />} />
+                <Route path="questions" element={<QuestionsInbox />} />
+              </Route>
             </Route>
             <Route element={<ProtectedRoute roles={['admin']} />}>
-              <Route path="admin/*" element={<ComingSoon title="Painel de administração" />} />
+              <Route path="admin" element={<PanelLayout />}>
+                <Route index element={<Dashboard />} />
+                <Route path="orders" element={<AdminOrders />} />
+                <Route path="orders/:id" element={<AdminOrderDetail />} />
+                <Route path="courses" element={<ManageCourses />} />
+                <Route path="courses/:id/:tab?" element={<CourseEditor />} />
+                <Route path="questions" element={<QuestionsInbox />} />
+                <Route path="users" element={<Users />} />
+                <Route path="contacts" element={<ContactMessages />} />
+                <Route path="contacts/:id" element={<ContactMessageDetail />} />
+              </Route>
             </Route>
 
             <Route path="*" element={<NotFound />} />

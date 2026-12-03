@@ -26,6 +26,19 @@ class Lesson extends Model
     // Caminhos internos dos ficheiros nunca saem na API; usa-se mediaUrls()
     protected $hidden = ['video_path', 'attachment'];
 
+    // O painel do instrutor precisa de saber se já há ficheiros, sem expor os caminhos
+    protected $appends = ['has_video_file', 'has_attachment'];
+
+    public function getHasVideoFileAttribute(): bool
+    {
+        return !empty($this->attributes['video_path'] ?? null);
+    }
+
+    public function getHasAttachmentAttribute(): bool
+    {
+        return !empty($this->attributes['attachment'] ?? null);
+    }
+
     protected function casts(): array
     {
         return [

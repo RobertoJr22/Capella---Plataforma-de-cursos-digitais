@@ -120,7 +120,7 @@ class QuestionController extends Controller
     {
         $user = Auth::user();
 
-        return Question::with(['user:id,name', 'lesson:id,course_id,title', 'lesson.course:id,title'])
+        return Question::with(['user:id,name', 'lesson:id,course_id,title', 'lesson.course:id,title,slug'])
             ->withCount('answers')
             ->when(!$user->isAdmin(), fn ($q) => $q->whereHas('lesson.course', fn ($c) => $c->where('instructor_id', $user->id)))
             ->when($request->boolean('unanswered'), fn ($q) => $q->doesntHave('answers'))
