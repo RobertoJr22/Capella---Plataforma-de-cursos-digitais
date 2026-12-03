@@ -576,6 +576,59 @@
 .notif-row__main small { color: var(--muted); font-size: 13px; }
 .notif-row:hover { background: var(--paper); }
 
+/* Página de notificações */
+.notif-head { display: grid; gap: 10px; }
+.notif-head .h2 { padding-bottom: 0.12em; } /* espaço para o «ç» e outras descendentes */
+.notif-head p { margin: 0; }
+
+.notif-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.notif-toolbar .btn,
+.notif-toolbar .chips { flex-shrink: 0; }
+.notif-toolbar .btn:disabled { opacity: 0.45; cursor: default; }
+
+.chip__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 2px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.notif-group { display: grid; gap: 10px; }
+
+.notif-group__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stack-lg > .notif-group + .notif-group { margin-top: 24px; }
+
+.only-narrow { display: none; }
+
+@media (max-width: 479px) {
+  .only-wide { display: none; }
+  .only-narrow { display: inline; }
+  .notif-toolbar .chip { padding-inline: 14px; }
+}
+
 /* -------------------------------------------------------------------------- */
 /* Sala de aula                                                               */
 /* -------------------------------------------------------------------------- */
@@ -749,6 +802,14 @@
 .tab:hover { color: var(--text); }
 .tab[aria-selected='true'] { color: var(--text); }
 .tab[aria-selected='true']::after { transform: scaleX(1); }
+
+/* Telemóvel: separadores repartem a largura para caberem todos à vista */
+@media (max-width: 479px) {
+  .tabs { gap: 0; }
+  .tab { flex: 1 1 auto; padding: 12px 8px; font-size: 14px; }
+  .tab::after { left: 6px; right: 6px; }
+  .tab .tab__count { margin-left: 4px; padding: 1px 6px; }
+}
 
 .tab-panel { animation: fade-in 0.3s var(--ease); }
 

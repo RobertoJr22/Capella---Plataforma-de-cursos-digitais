@@ -791,6 +791,15 @@ a.contact-item:hover {
   padding: clamp(32px, 6vw, 64px) var(--gutter);
 }
 
+/* Telemóvel/tablet: formulário perto do topo, sem um grande vazio por cima */
+@media (max-width: 999px) {
+  .auth__main {
+    align-items: start;
+    padding-top: clamp(32px, 7vh, 64px);
+    padding-bottom: 56px;
+  }
+}
+
 .auth__panel {
   width: min(440px, 100%);
   display: grid;
