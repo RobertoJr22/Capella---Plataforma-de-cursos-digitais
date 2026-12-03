@@ -992,3 +992,50 @@
   border-radius: var(--radius);
 }
 .qa-reply .error { color: var(--danger); font-size: 13px; font-weight: 600; }
+
+/* Atalho para o painel (admin/instrutor) ou para os cursos (estudante), sempre visível na barra */
+.navbar__panel {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+}
+
+.navbar__panel:hover { background: var(--accent-light); }
+.navbar__panel + .bell { margin-left: 0; }
+
+@media (max-width: 999px) {
+  .navbar__inner { gap: 10px; }
+}
+
+/* telemóvel: logótipo um pouco menor para o botão caber com o texto */
+@media (max-width: 479px) {
+  .navbar__panel { padding: 0 12px; gap: 5px; font-size: 13px; }
+  .navbar .logo__name { font-size: 20px; }
+  .navbar .logo-mark { width: 36px; height: 36px; }
+}
+
+/* ecrãs muito estreitos: só o ícone */
+@media (max-width: 359px) {
+  .navbar__panel { width: 40px; padding: 0; justify-content: center; }
+  .navbar__panel span { display: none; }
+}
+
+@media (min-width: 1000px) {
+  .navbar__panel { margin-left: 0; order: 2; }
+}
+
+/* estudante: «Os meus cursos» é longo; no telemóvel fica só o ícone */
+@media (max-width: 479px) {
+  .navbar__panel--student { width: 40px; padding: 0; justify-content: center; }
+  .navbar__panel--student span { display: none; }
+}

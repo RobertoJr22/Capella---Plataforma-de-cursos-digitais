@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Bell, ChevronDown, LayoutDashboard, LogOut, Menu, Receipt, UserRound, X } from 'lucide-react';
+import { Bell, BookOpen, ChevronDown, LayoutDashboard, LogOut, Menu, Receipt, UserRound, X } from 'lucide-react';
 import Logo from './Logo';
 import NotificationBell from './NotificationBell';
 import { homePathFor, useAuth } from '../context/AuthContext';
@@ -9,6 +9,7 @@ import { firstName } from '../utils/format';
 const LINKS = [
   { to: '/', label: 'Início', end: true },
   { to: '/services', label: 'Serviços' },
+  { to: '/portfolio', label: 'Portfólio' },
   { to: '/courses', label: 'Cursos' },
   { to: '/about', label: 'Sobre' },
   { to: '/contact', label: 'Contacto' },
@@ -142,6 +143,16 @@ export default function Navbar() {
           )}
         </div>
 
+        {user && !location.pathname.startsWith(homePathFor(user)) && (
+          <Link
+            to={homePathFor(user)}
+            className={`navbar__panel ${user.role === 'student' ? 'navbar__panel--student' : ''}`}
+            aria-label={user.role === 'student' ? 'Os meus cursos' : 'Ir para o painel'}
+          >
+            {user.role === 'student' ? <BookOpen size={17} aria-hidden="true" /> : <LayoutDashboard size={17} aria-hidden="true" />}
+            <span>{user.role === 'student' ? 'Os meus cursos' : 'Painel'}</span>
+          </Link>
+        )}
         {user && <NotificationBell />}
 
         <button

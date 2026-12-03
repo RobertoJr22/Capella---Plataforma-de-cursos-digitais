@@ -34,9 +34,11 @@ class DatabaseSeeder extends Seeder
         ] as $user) {
             $users[$user['role']] = User::updateOrCreate(
                 ['email' => $user['email']],
-                $user + ['password' => Hash::make('password')]
+                $user + ['password' => Hash::make('123456')]
             );
         }
+
+        $this->call(PortfolioSeeder::class);
 
         if (Course::exists()) {
             return; // não duplicar cursos ao correr o seeder outra vez

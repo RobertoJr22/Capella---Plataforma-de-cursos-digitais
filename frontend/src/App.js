@@ -8,6 +8,8 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import Courses from './pages/Courses';
 import CourseDetail from './pages/CourseDetail';
+import Portfolio from './pages/Portfolio';
+import ProjectDetail from './pages/ProjectDetail';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 import ForgotPassword from './pages/auth/ForgotPassword';
@@ -21,6 +23,8 @@ import Dashboard from './pages/admin/Dashboard';
 import AdminOrders, { AdminOrderDetail } from './pages/admin/AdminOrders';
 import Users from './pages/admin/Users';
 import ContactMessages, { ContactMessageDetail } from './pages/admin/ContactMessages';
+import PortfolioAdmin from './pages/admin/PortfolioAdmin';
+import ProjectEditor from './pages/admin/ProjectEditor';
 import Checkout from './pages/student/Checkout';
 import Orders from './pages/student/Orders';
 import OrderDetail from './pages/student/OrderDetail';
@@ -38,6 +42,8 @@ export default function App() {
             {/* Site público */}
             <Route index element={<Home />} />
             <Route path="services" element={<Services />} />
+            <Route path="portfolio" element={<Portfolio />} />
+            <Route path="portfolio/:slug" element={<ProjectDetail />} />
             <Route path="about" element={<About />} />
             <Route path="contact" element={<Contact />} />
             <Route path="courses" element={<Courses />} />
@@ -83,6 +89,8 @@ export default function App() {
                 <Route path="users" element={<Users />} />
                 <Route path="contacts" element={<ContactMessages />} />
                 <Route path="contacts/:id" element={<ContactMessageDetail />} />
+                <Route path="portfolio" element={<PortfolioAdmin />} />
+                <Route path="portfolio/:id" element={<ProjectEditor />} />
               </Route>
             </Route>
 

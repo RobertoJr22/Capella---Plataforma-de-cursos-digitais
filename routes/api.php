@@ -12,6 +12,7 @@ use App\Http\Controllers\LessonController;
 use App\Http\Controllers\LessonProgressController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\QuestionController;
 
 /*
@@ -39,6 +40,10 @@ Route::get('courses', [CourseController::class, 'index']);
 Route::get('courses/{course}', [CourseController::class, 'show']); // id ou slug
 Route::get('lessons/{id}', [LessonController::class, 'show']);     // amostras são públicas
 Route::get('payment-methods', [OrderController::class, 'paymentMethods']);
+
+// 🏛️ Portfólio do atelier (público)
+Route::get('portfolio', [ProjectController::class, 'index']);
+Route::get('portfolio/{slug}', [ProjectController::class, 'show']);
 
 // ✉️ Fale connosco (público)
 Route::get('contact/subjects', [ContactController::class, 'subjects']);
@@ -135,5 +140,16 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('users', [AdminUserController::class, 'index']);
         Route::post('users', [AdminUserController::class, 'store']);
         Route::put('users/{user}', [AdminUserController::class, 'update']);
+
+        Route::get('projects', [ProjectController::class, 'manage']);
+        Route::post('projects', [ProjectController::class, 'store']);
+        Route::get('projects/{project}', [ProjectController::class, 'manageShow']);
+        Route::put('projects/{project}', [ProjectController::class, 'update']);
+        Route::delete('projects/{project}', [ProjectController::class, 'destroy']);
+        Route::post('projects/{project}/images', [ProjectController::class, 'uploadImages']);
+        Route::put('project-images/{image}', [ProjectController::class, 'updateImage']);
+        Route::post('project-images/{image}/cover', [ProjectController::class, 'makeCover']);
+        Route::post('project-images/{image}/move', [ProjectController::class, 'moveImage']);
+        Route::delete('project-images/{image}', [ProjectController::class, 'destroyImage']);
     });
 });

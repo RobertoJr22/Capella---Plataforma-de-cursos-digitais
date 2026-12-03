@@ -11,6 +11,7 @@ import {
 import api from '../api/client';
 import { LogoMark } from '../components/Logo';
 import CourseCard, { CourseCardSkeleton } from '../components/CourseCard';
+import ProjectCard, { ProjectCardSkeleton } from '../components/ProjectCard';
 import { ServiceIcon } from '../components/ui';
 import { PROCESS, SERVICES, SITE } from '../config/site';
 import useReveal from '../hooks/useReveal';
@@ -153,6 +154,42 @@ function Services() {
   );
 }
 
+function RecentWork() {
+  const [projects, setProjects] = useState(null);
+
+  useEffect(() => {
+    api
+      .get('/portfolio', { params: { limit: 3 } })
+      .then(({ data }) => setProjects(data.data))
+      .catch(() => setProjects([]));
+  }, []);
+
+  if (projects && projects.length === 0) return null;
+
+  return (
+    <section className="section section--white home-portfolio">
+      <div className="container">
+        <div className="section-header section-header--split">
+          <div className="stack">
+            <span className="eyebrow reveal">Portfólio</span>
+            <h2 className="h2 reveal">Alguns dos nossos trabalhos</h2>
+          </div>
+          <div className="featured__more reveal">
+            <Link to="/portfolio" className="btn btn--outline">
+              Ver todos os trabalhos <ArrowRight className="icon-shift" />
+            </Link>
+          </div>
+        </div>
+        <div className="grid grid--3">
+          {projects
+            ? projects.map((p, i) => <ProjectCard key={p.id} project={p} style={{ '--delay': `${i * 0.08}s` }} />)
+            : [0, 1, 2].map((i) => <ProjectCardSkeleton key={i} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Process() {
   return (
     <section className="section">
@@ -283,6 +320,7 @@ export default function Home() {
       <Hero />
       <About />
       <Services />
+      <RecentWork />
       <Process />
       <FeaturedCourses />
       <Platform />

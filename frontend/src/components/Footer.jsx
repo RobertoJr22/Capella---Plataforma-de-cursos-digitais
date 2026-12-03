@@ -39,6 +39,7 @@ export default function Footer() {
           <div>
             <h3 className="footer__title">Plataforma</h3>
             <ul className="footer__list">
+              <li><Link to="/portfolio">Portfólio</Link></li>
               <li><Link to="/courses">Catálogo de cursos</Link></li>
               <li><Link to="/register">Criar conta</Link></li>
               <li><Link to="/login">Entrar</Link></li>

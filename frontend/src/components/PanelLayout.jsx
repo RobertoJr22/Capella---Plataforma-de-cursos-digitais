@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   BookOpen,
+  Building2,
   Inbox,
   LayoutDashboard,
   MessageCircleQuestion,
@@ -59,6 +60,7 @@ export default function PanelLayout() {
         { to: '/admin/orders', label: 'Encomendas', icon: Receipt, count: counts.orders },
         { to: '/admin/courses', label: 'Cursos', icon: BookOpen, count: counts.courses },
         { to: '/admin/questions', label: 'Dúvidas', icon: MessageCircleQuestion, count: counts.questions },
+        { to: '/admin/portfolio', label: 'Portfólio', icon: Building2 },
         { to: '/admin/users', label: 'Utilizadores', icon: Users },
         { to: '/admin/contacts', label: 'Mensagens', icon: Inbox, count: counts.contacts },
       ]
