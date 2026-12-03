@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { PageHeader, ServiceIcon } from '../components/ui';
 import { PROCESS, SERVICES } from '../config/site';
 import useReveal from '../hooks/useReveal';
@@ -36,7 +36,9 @@ export default function Services() {
               </div>
               <ul className="check-list">
                 {s.points.map((p) => (
-                  <li key={p}>{p}</li>
+                  <li key={p}>
+                    <CheckCircle2 aria-hidden="true" /> {p}
+                  </li>
                 ))}
               </ul>
               <Link to={s.key === 'training' ? '/courses' : `/contact?subject=${s.key}`} className="btn btn--outline">

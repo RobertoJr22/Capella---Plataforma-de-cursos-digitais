@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { AtSign, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import Logo from './Logo';
 import { SERVICES, SITE } from '../config/site';
 
 export default function Footer() {
   const { contacts } = SITE;
-  const socials = Object.entries(SITE.social).filter(([, url]) => url);
+  const socials = SITE.social.filter((s) => s.url);
 
   return (
     <footer className="footer section--dark">
@@ -16,9 +16,9 @@ export default function Footer() {
             <p className="muted">{SITE.description}</p>
             {socials.length > 0 && (
               <div className="footer__social">
-                {socials.map(([name, url]) => (
-                  <a key={name} href={url} target="_blank" rel="noreferrer">
-                    {name}
+                {socials.map((s) => (
+                  <a key={s.name} href={s.url} target="_blank" rel="noreferrer" aria-label={`${s.name} da ${SITE.name}`}>
+                    <AtSign size={16} aria-hidden="true" /> {s.name}
                   </a>
                 ))}
               </div>
@@ -49,7 +49,10 @@ export default function Footer() {
           <div>
             <h3 className="footer__title">Contactos</h3>
             <ul className="footer__list footer__contacts">
-              <li><Phone size={16} /> <a href={`tel:${contacts.phone.replace(/\s/g, '')}`}>{contacts.phone}</a></li>
+              {contacts.phones.map((p) => (
+                <li key={p}><Phone size={16} /> <a href={`tel:${p.replace(/\s/g, '')}`}>{p}</a></li>
+              ))}
+              <li><MessageCircle size={16} /> <a href={`https://wa.me/${contacts.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp {contacts.whatsappDisplay}</a></li>
               <li><Mail size={16} /> <a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
               <li><MapPin size={16} /> {contacts.address}</li>
               <li><Clock size={16} /> {contacts.hours}</li>

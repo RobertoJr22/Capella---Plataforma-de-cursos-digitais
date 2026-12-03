@@ -106,3 +106,9 @@ export async function openProtectedFile(api, url, filename) {
   }
   setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
 }
+
+/** Primeiro nome para saudações, ignorando títulos como «Arq.», «Eng.» ou «Dr.». */
+export function firstName(name = '') {
+  const parts = name.trim().split(/\s+/);
+  return parts.find((p) => !p.endsWith('.')) || parts[0] || '';
+}

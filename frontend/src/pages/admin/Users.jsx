@@ -163,7 +163,7 @@ export default function Users() {
 
       {result && result.data.length > 0 && (
         <div className="table-wrap">
-          <table className="table">
+          <table className="table table--stack">
             <thead>
               <tr>
                 <th>Nome</th>
@@ -179,11 +179,11 @@ export default function Users() {
                     <strong>{u.name}</strong> {u.id === me.id && <span className="badge badge--accent">Você</span>}
                     <span className="muted small block">{u.email}</span>
                   </td>
-                  <td>
+                  <td data-label="Perfil">
                     <span className={`role role--${u.role}`}>{ROLES[u.role]}</span>
                   </td>
-                  <td className="nowrap">{formatDate(u.created_at)}</td>
-                  <td>
+                  <td className="nowrap" data-label="Desde">{formatDate(u.created_at)}</td>
+                  <td className="table__actions table__actions--corner">
                     <button type="button" className="icon-btn icon-btn--plain" onClick={() => setEditing(u)} aria-label={`Editar ${u.name}`}>
                       <Pencil size={16} />
                     </button>

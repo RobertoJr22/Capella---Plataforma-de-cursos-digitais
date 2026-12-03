@@ -348,7 +348,7 @@ function Students({ course }) {
 
   return (
     <div className="table-wrap">
-      <table className="table">
+      <table className="table table--stack">
         <thead>
           <tr>
             <th>Aluno</th>
@@ -365,8 +365,8 @@ function Students({ course }) {
                 <strong>{e.student?.name}</strong>
                 <span className="muted small block">{e.student?.email}</span>
               </td>
-              <td className="nowrap">{formatDate(e.created_at)}</td>
-              <td>
+              <td className="nowrap" data-label="Inscrição">{formatDate(e.created_at)}</td>
+              <td data-label="Progresso">
                 <div className="progress-cell">
                   <div className="progress">
                     <span style={{ width: `${e.progress_percent}%` }} />
@@ -374,13 +374,13 @@ function Students({ course }) {
                   <span className="small">{e.progress_percent}%</span>
                 </div>
               </td>
-              <td>
+              <td data-label="Estado">
                 <span className={`status status--${e.status === 'revoked' ? 'danger' : e.status === 'completed' ? 'success' : 'info'}`}>
                   {ENROLL_LABEL[e.status]}
                 </span>
               </td>
               {admin && (
-                <td className="nowrap">
+                <td className="nowrap table__actions">
                   {e.status === 'revoked' ? (
                     <button type="button" className="link-btn" onClick={() => setStatus(e, 'active')}>
                       Devolver acesso

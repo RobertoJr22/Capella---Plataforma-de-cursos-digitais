@@ -148,7 +148,9 @@
 }
 
 .list-row:hover { background: var(--paper); }
-.list-row__main { display: grid; gap: 2px; }
+.list-row__main { display: grid; gap: 2px; min-width: 0; }
+.list-row > .status,
+.list-row > .badge { justify-self: start; }
 .list-row__main .muted { font-size: 14px; }
 .list-row__amount { font-weight: 800; }
 .list-row__chevron { display: none; color: var(--muted); }

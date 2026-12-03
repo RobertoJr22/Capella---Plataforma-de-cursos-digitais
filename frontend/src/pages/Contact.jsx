@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { AlertCircle, CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import { AlertCircle, AtSign, CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import api, { errorMessage, fieldErrors } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { Field, PageHeader } from '../components/ui';
@@ -16,11 +16,12 @@ const SUBJECTS = [
 ];
 
 function ContactInfo() {
-  const { phone, whatsapp, email, address, hours } = SITE.contacts;
+  const { phones, whatsapp, whatsappDisplay, email, address, hours } = SITE.contacts;
   const items = [
-    { icon: Phone, label: 'Telefone', value: phone, href: `tel:${phone.replace(/\s/g, '')}` },
-    { icon: MessageCircle, label: 'WhatsApp', value: 'Enviar mensagem', href: `https://wa.me/${whatsapp}` },
+    ...phones.map((p, i) => ({ icon: Phone, label: i === 0 ? 'Telefone' : 'Telefone alternativo', value: p, href: `tel:${p.replace(/\s/g, '')}` })),
+    { icon: MessageCircle, label: 'WhatsApp', value: whatsappDisplay, href: `https://wa.me/${whatsapp}` },
     { icon: Mail, label: 'Email', value: email, href: `mailto:${email}` },
+    ...SITE.social.filter((s) => s.url).map((s) => ({ icon: AtSign, label: s.name, value: s.label, href: s.url })),
     { icon: MapPin, label: 'Atelier', value: address },
     { icon: Clock, label: 'Horário', value: hours },
   ];

@@ -1,6 +1,6 @@
 /**
  * Conteúdos institucionais da Capella Studio.
- * ⚠️ Os contactos abaixo são provisórios — substituir pelos dados reais da empresa.
+ * Contactos reais (ficha de dados da empresa). Morada e horário ainda por confirmar.
  */
 export const SITE = {
   name: 'Capella Studio',
@@ -8,17 +8,20 @@ export const SITE = {
   description:
     'Projetos de arquitetura, plantas e formação para quem quer aprender a desenhar e a construir melhor.',
   contacts: {
-    phone: '+244 900 000 000', // TODO: telefone real
-    whatsapp: '244900000000', // TODO: número WhatsApp (só dígitos, com indicativo)
-    email: 'geral@capellastudio.ao', // TODO: email real
-    address: 'Luanda, Angola', // TODO: morada do atelier
-    hours: 'Seg – Sex · 08h00 – 17h00',
+    phone: '+244 943 808 758', // telefone principal (usado nos botões "Ligar")
+    phones: ['+244 943 808 758', '+244 952 068 407'],
+    whatsapp: '244952068407', // só dígitos, com indicativo (para wa.me)
+    whatsappDisplay: '+244 952 068 407',
+    email: 'capellastudiogeral@gmail.com',
+    address: 'Luanda, Angola', // TODO: confirmar morada do atelier
+    hours: 'Seg – Sex · 08h00 – 17h00', // TODO: confirmar horário
   },
-  social: {
-    instagram: '', // TODO: links das redes sociais (deixar vazio para esconder)
-    facebook: '',
-    linkedin: '',
-  },
+  // Deixar vazio para esconder. label = texto mostrado no site.
+  social: [
+    { name: 'Instagram', label: '@kapella.studioo', url: 'https://www.instagram.com/kapella.studioo/' },
+    { name: 'Facebook', label: 'Kapella Estúdio', url: '' }, // TODO: link da página
+    { name: 'TikTok', label: '', url: '' },
+  ],
 };
 
 /**

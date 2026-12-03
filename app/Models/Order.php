@@ -38,6 +38,20 @@ class Order extends Model
 
     public const METHODS = ['bank_transfer', 'multicaixa_express', 'paypay'];
 
+    /**
+     * Métodos que a organização já configurou (IBAN ou número preenchido no .env).
+     * Os restantes ficam escondidos no checkout até terem dados.
+     */
+    public static function availableMethods(): array
+    {
+        return array_values(array_filter(self::METHODS, function ($method) {
+            $details = config("payment.methods.{$method}.details", []);
+            $key = $method === 'bank_transfer' ? 'iban' : 'phone';
+
+            return filled($details[$key] ?? null);
+        }));
+    }
+
     protected $fillable = [
         'user_id',
         'course_id',

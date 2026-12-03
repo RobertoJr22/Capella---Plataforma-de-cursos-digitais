@@ -4,7 +4,7 @@ import { ChevronRight, Inbox, Mail, MessageCircle, Phone } from 'lucide-react';
 import api, { errorMessage } from '../../api/client';
 import { EmptyState, Field, PageLoading } from '../../components/ui';
 import { PanelHeader, Pager } from '../../components/PanelLayout';
-import { formatDateTime, timeAgo } from '../../utils/format';
+import { formatDateTime, timeAgo, firstName } from '../../utils/format';
 
 const STATUS = {
   new: { label: 'Nova', tone: 'warning' },
@@ -116,7 +116,7 @@ export function ContactMessageDetail() {
   if (!m) return <PageLoading />;
 
   const phone = m.phone?.replace(/[^\d+]/g, '');
-  const reply = `mailto:${m.email}?subject=${encodeURIComponent(`Capella Studio — ${m.subject_label}`)}&body=${encodeURIComponent(`Olá ${m.name.split(' ')[0]},\n\n`)}`;
+  const reply = `mailto:${m.email}?subject=${encodeURIComponent(`Capella Studio — ${m.subject_label}`)}&body=${encodeURIComponent(`Olá ${firstName(m.name)},\n\n`)}`;
 
   return (
     <div className="stack-lg">

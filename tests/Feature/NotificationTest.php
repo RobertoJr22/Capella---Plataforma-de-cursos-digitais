@@ -42,6 +42,10 @@ class NotificationTest extends TestCase
     {
         parent::setUp();
         Storage::fake('local');
+        config([
+            'payment.methods.bank_transfer.details.iban' => 'AO06 0000 0000 0000 0000 0000 0',
+            'payment.methods.paypay.details.phone' => '900 000 000',
+        ]);
 
         $this->course = Course::factory()->create();
         $this->lesson = Lesson::factory()->create(['course_id' => $this->course->id]);

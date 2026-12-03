@@ -147,7 +147,7 @@ export default function LessonForm({ courseId, lesson, onClose, onSaved }) {
           </label>
         </Field>
 
-        <label className="check-inline">
+        <label className="check-inline check-inline--long">
           <input type="checkbox" name="is_preview" checked={form.is_preview} onChange={onChange} />
           Aula de amostra (qualquer visitante pode ver antes de comprar)
         </label>

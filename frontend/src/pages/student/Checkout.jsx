@@ -5,6 +5,7 @@ import api, { errorMessage } from '../../api/client';
 import { CourseCover } from '../../components/CourseCard';
 import { PageLoading } from '../../components/ui';
 import { formatKz, isFree } from '../../utils/format';
+import { SITE } from '../../config/site';
 
 const METHOD_ICON = { bank_transfer: Building2, multicaixa_express: Smartphone, paypay: Wallet };
 const METHOD_HINT = {
@@ -28,6 +29,7 @@ export default function Checkout() {
       .then(([c, m]) => {
         setCourse(c.data);
         setMethods(m.data.methods);
+        setMethod(m.data.methods[0]?.key || '');
         setState('ok');
       })
       .catch((err) => setState(err.response?.status === 404 ? 'missing' : 'error'));
@@ -80,6 +82,11 @@ export default function Checkout() {
 
           <fieldset className="method-list">
             <legend className="sr-only">Método de pagamento</legend>
+            {methods.length === 0 && (
+              <div className="alert alert--danger">
+                Os pagamentos online ainda não estão disponíveis. Contacte-nos: {SITE.contacts.phone}.
+              </div>
+            )}
             {methods.map((m) => {
               const Icon = METHOD_ICON[m.key] || Wallet;
               return (
@@ -123,7 +130,7 @@ export default function Checkout() {
               <AlertCircle /> {error}
             </div>
           )}
-          <button type="button" className="btn btn--accent btn--block" onClick={submit} disabled={busy}>
+          <button type="button" className="btn btn--accent btn--block" onClick={submit} disabled={busy || !method}>
             {busy ? 'A criar encomenda…' : 'Confirmar encomenda'} <ArrowRight className="icon-shift" />
           </button>
           <p className="purchase-card__note">Só paga depois de confirmar. Pode cancelar enquanto o pagamento não for verificado.</p>

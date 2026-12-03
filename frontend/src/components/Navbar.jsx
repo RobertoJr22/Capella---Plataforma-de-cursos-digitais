@@ -4,6 +4,7 @@ import { Bell, ChevronDown, LayoutDashboard, LogOut, Menu, Receipt, UserRound, X
 import Logo from './Logo';
 import NotificationBell from './NotificationBell';
 import { homePathFor, useAuth } from '../context/AuthContext';
+import { firstName } from '../utils/format';
 
 const LINKS = [
   { to: '/', label: 'Início', end: true },
@@ -50,7 +51,7 @@ function UserMenu({ user, onLogout }) {
         onClick={() => setOpen((v) => !v)}
       >
         <span className="avatar">{initials}</span>
-        <span className="user-menu__name">{user.name.split(' ')[0]}</span>
+        <span className="user-menu__name">{firstName(user.name)}</span>
         <ChevronDown size={16} />
       </button>
       {open && (

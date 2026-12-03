@@ -5,12 +5,13 @@
 .panel-shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr); /* evita que o conteúdo alargue a página no telemóvel */
+  grid-template-rows: auto 1fr; /* o menu fica com a altura natural em páginas curtas */
   min-height: calc(100vh - var(--nav-h));
   background: var(--paper);
 }
 
 @media (min-width: 1000px) {
-  .panel-shell { grid-template-columns: 248px minmax(0, 1fr); }
+  .panel-shell { grid-template-columns: 248px minmax(0, 1fr); grid-template-rows: 1fr; }
 }
 
 .panel-nav {
@@ -111,7 +112,44 @@
   gap: 12px;
 }
 
-.chips--wrap { flex-wrap: wrap; border-radius: var(--radius); }
+/* Filtros que quebram linha: pílulas soltas em vez de uma caixa partida em duas */
+.chips--wrap {
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.chips--wrap .chip {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 7px 16px;
+}
+
+.chips--wrap .chip[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.chips--wrap .chip:disabled { opacity: 0.6; cursor: default; }
+
+/* Botão nativo de escolher ficheiro com o estilo do site */
+input[type='file'].input { padding: 6px; font-size: 14px; color: var(--muted); }
+
+input[type='file'].input::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--text-on-dark);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
 
 .block { display: block; }
 .nowrap { white-space: nowrap; }
@@ -168,6 +206,8 @@
 }
 
 .check-inline input { width: 18px; height: 18px; accent-color: var(--ink); }
+.check-inline--long { flex-wrap: nowrap; align-items: flex-start; }
+.check-inline--long input { flex-shrink: 0; margin-top: 2px; }
 .dropzone--sm { padding: 16px; grid-auto-flow: column; justify-content: center; align-items: center; }
 .dropzone--sm svg { width: 20px; height: 20px; }
 
@@ -334,6 +374,46 @@
 }
 
 .table tr:last-child td { border-bottom: 0; }
+
+/* No telemóvel, cada linha passa a cartão (rótulo à esquerda, valor à direita) */
+@media (max-width: 639px) {
+  .table--stack thead { display: none; }
+  .table--stack,
+  .table--stack tbody,
+  .table--stack tr,
+  .table--stack td { display: block; width: 100%; }
+
+  .table--stack tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .table--stack tr:last-child { border-bottom: 0; }
+
+  .table--stack td {
+    padding: 6px 0;
+    border: 0;
+  }
+
+  .table--stack td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .table--stack td[data-label]::before {
+    content: attr(data-label);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .table--stack td:first-child { padding-bottom: 10px; }
+  .table--stack .progress-cell { flex: 0 1 180px; min-width: 0; }
+  .table--stack .table__actions { display: flex; justify-content: flex-end; padding-top: 10px; }
+  .table--stack tr { position: relative; }
+  .table--stack .table__actions--corner { position: absolute; top: 8px; right: 8px; width: auto; padding: 0; }
+  .table--stack tr:has(.table__actions--corner) td:first-child { padding-right: 44px; }
+}
 
 .progress-cell {
   display: flex;

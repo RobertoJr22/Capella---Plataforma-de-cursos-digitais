@@ -6,7 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import { CourseCover } from '../../components/CourseCard';
 import { EmptyState, PageLoading } from '../../components/ui';
 import { CourseStatus, PanelHeader, Pager, panelBase } from '../../components/PanelLayout';
-import { formatKz, isFree } from '../../utils/format';
+import { formatKz, isFree, firstName } from '../../utils/format';
 
 const FILTERS = [
   { key: '', label: 'Todos' },
@@ -36,13 +36,13 @@ export default function ManageCourses() {
 
   return (
     <div className="stack-lg">
-      <PanelHeader eyebrow={admin ? 'Administração' : `Olá, ${user.name.split(' ')[0]}`} title={admin ? 'Cursos' : 'Os meus cursos'}>
+      <PanelHeader eyebrow={admin ? 'Administração' : `Olá, ${firstName(user.name)}`} title={admin ? 'Cursos' : 'Os meus cursos'}>
         <Link to={`${base}/courses/new`} className="btn btn--accent btn--sm">
           <Plus size={16} /> Novo curso
         </Link>
       </PanelHeader>
 
-      <div className="chips" role="group" aria-label="Filtrar por estado">
+      <div className="chips chips--wrap" role="group" aria-label="Filtrar por estado">
         {FILTERS.map((f) => (
           <button
             key={f.key}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   BookOpen,
@@ -18,7 +18,18 @@ export default function PanelLayout() {
   const { user } = useAuth();
   const location = useLocation();
   const [counts, setCounts] = useState({});
+  const navRef = useRef(null);
   const admin = user.role === 'admin';
+
+  // no telemóvel o menu desliza na horizontal: mostra sempre o separador ativo
+  useEffect(() => {
+    const nav = navRef.current;
+    const active = nav?.querySelector('.active');
+    if (!nav || !active || nav.scrollWidth <= nav.clientWidth) return;
+    const a = active.getBoundingClientRect();
+    const n = nav.getBoundingClientRect();
+    nav.scrollLeft += a.left - n.left - (n.width - a.width) / 2;
+  }, [location.pathname]);
 
   // pequenos contadores no menu (pendentes)
   useEffect(() => {
@@ -60,7 +71,7 @@ export default function PanelLayout() {
     <div className="panel-shell">
       <aside className="panel-nav" aria-label="Menu do painel">
         <span className="panel-nav__title">{admin ? 'Administração' : 'Painel do instrutor'}</span>
-        <nav>
+        <nav ref={navRef}>
           {links.map(({ to, label, icon: Icon, end, count }) => (
             <NavLink key={to} to={to} end={end} className="panel-nav__link">
               <Icon size={18} aria-hidden="true" />

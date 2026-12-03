@@ -6,7 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import { CourseCover } from '../../components/CourseCard';
 import { EmptyState } from '../../components/ui';
 import { CourseCardSkeleton } from '../../components/CourseCard';
-import { plural } from '../../utils/format';
+import { plural, firstName } from '../../utils/format';
 
 const FILTERS = [
   { key: 'all', label: 'Todos' },
@@ -40,7 +40,7 @@ export default function MyCourses() {
       <div className="container stack-lg">
         <div className="section-header--split section-header" style={{ marginBottom: 0 }}>
           <div className="stack">
-            <span className="eyebrow">Olá, {user.name.split(' ')[0]}</span>
+            <span className="eyebrow">Olá, {firstName(user.name)}</span>
             <h1 className="h2">Os meus cursos</h1>
           </div>
           {enrollments && enrollments.length > 0 && (

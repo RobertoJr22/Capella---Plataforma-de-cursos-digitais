@@ -201,9 +201,25 @@ class OrderTest extends TestCase
 
     public function test_payment_methods_are_public(): void
     {
+        config(['payment.methods.multicaixa_express.details.phone' => '900 000 000', 'payment.methods.paypay.details.phone' => '900 000 001']);
+
         $this->getJson('/api/payment-methods')
             ->assertOk()
             ->assertJsonPath('currency', 'AOA')
             ->assertJsonCount(3, 'methods');
+    }
+
+    public function test_methods_without_details_are_hidden_and_rejected(): void
+    {
+        config(['payment.methods.multicaixa_express.details.phone' => null, 'payment.methods.paypay.details.phone' => '']);
+
+        $this->getJson('/api/payment-methods')
+            ->assertOk()
+            ->assertJsonCount(1, 'methods')
+            ->assertJsonPath('methods.0.key', 'bank_transfer');
+
+        $course = Course::factory()->paid()->create();
+        $this->actingAsRole('student');
+        $this->buy($course, 'paypay')->assertStatus(422)->assertJsonValidationErrors('payment_method');
     }
 }

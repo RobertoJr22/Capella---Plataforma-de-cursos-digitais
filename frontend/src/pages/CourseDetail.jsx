@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { AlertCircle, CalendarDays, Lock, PlayCircle, ShieldCheck, UserRound } from 'lucide-react';
+import { AlertCircle, CalendarDays, CheckCircle2, Lock, PlayCircle, ShieldCheck, UserRound } from 'lucide-react';
 import api, { errorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { CourseCover } from '../components/CourseCard';
@@ -131,14 +131,23 @@ function PurchaseBox({ course, onEnrolled }) {
         {action}
         {!free && !hasAccess && (
           <p className="purchase-card__note">
-            <ShieldCheck size={14} aria-hidden="true" /> Pagamento por transferência, Multicaixa Express ou PayPay.
-            Acesso libertado após confirmação.
+            <ShieldCheck size={16} aria-hidden="true" />
+            <span>
+              Pagamento por transferência, Multicaixa Express ou PayPay.
+              Acesso libertado após confirmação.
+            </span>
           </p>
         )}
         <ul className="check-list">
-          <li>{plural(course.lessons_count ?? course.lessons?.length ?? 0, 'aula', 'aulas')} em vídeo</li>
-          <li>Acesso sem limite de tempo</li>
-          <li>Dúvidas respondidas pelos professores</li>
+          <li>
+            <CheckCircle2 aria-hidden="true" /> {plural(course.lessons_count ?? course.lessons?.length ?? 0, 'aula', 'aulas')} em vídeo
+          </li>
+          <li>
+            <CheckCircle2 aria-hidden="true" /> Acesso sem limite de tempo
+          </li>
+          <li>
+            <CheckCircle2 aria-hidden="true" /> Dúvidas respondidas pelos professores
+          </li>
         </ul>
       </div>
     </aside>

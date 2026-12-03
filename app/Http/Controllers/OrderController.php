@@ -33,6 +33,7 @@ class OrderController extends Controller
         return response()->json([
             'currency' => config('payment.currency'),
             'methods' => collect(config('payment.methods'))
+                ->only(Order::availableMethods())
                 ->map(fn ($m, $key) => ['key' => $key, 'label' => $m['label'], 'details' => $m['details']])
                 ->values(),
         ]);
@@ -61,7 +62,7 @@ class OrderController extends Controller
 
         $data = $request->validate([
             'course_id' => 'required|exists:courses,id',
-            'payment_method' => 'required|in:' . implode(',', Order::METHODS),
+            'payment_method' => 'required|in:' . implode(',', Order::availableMethods()),
         ]);
 
         $course = Course::published()->find($data['course_id']);

@@ -375,9 +375,19 @@
   border-radius: var(--radius-pill);
   background: var(--white);
   border: 1px solid var(--line);
+  max-width: 100%;
+  overflow-x: auto; /* no telemóvel desliza em vez de alargar a página */
+  scrollbar-width: none;
 }
 
+.chips::-webkit-scrollbar { display: none; }
+
 .chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
   padding: 8px 18px;
   border-radius: var(--radius-pill);
   border: 0;
@@ -477,6 +487,16 @@
   background: var(--ink);
 }
 
+/* Tablet: imagem ao lado do preço, em vez de um cartão enorme a toda a largura */
+@media (min-width: 640px) and (max-width: 999px) {
+  .purchase-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .purchase-card__media { aspect-ratio: auto; min-height: 100%; }
+}
+
 .purchase-card__media img,
 .purchase-card__media .course-cover {
   width: 100%;
@@ -497,10 +517,15 @@
 }
 
 .purchase-card__note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
   font-size: 13px;
+  line-height: 1.5;
   color: var(--muted);
-  text-align: center;
 }
+
+.purchase-card__note svg { flex-shrink: 0; margin-top: 1px; color: var(--success, var(--accent-strong)); }
 
 .course-body {
   display: grid;
