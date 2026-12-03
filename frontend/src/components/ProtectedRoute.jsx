@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { homePathFor, useAuth } from '../context/AuthContext';
+import { afterLoginPath, homePathFor, useAuth } from '../context/AuthContext';
 import { PageLoading } from './ui';
 
 /**
@@ -35,7 +35,6 @@ export function GuestRoute() {
   if (!user) return <Outlet />;
 
   const next = new URLSearchParams(location.search).get('next');
-  const safeNext = next && next.startsWith('/') && !next.startsWith('//') ? next : null;
 
-  return <Navigate to={safeNext || homePathFor(user)} replace />;
+  return <Navigate to={afterLoginPath(user, next)} replace />;
 }

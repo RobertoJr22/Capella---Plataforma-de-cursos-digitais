@@ -109,8 +109,9 @@ export default function Navbar() {
   }, []);
 
   const handleLogout = async () => {
+    // primeiro sair da página atual: assim o próximo login não herda o ?next= desta conta
+    navigate('/', { replace: true });
     await logout();
-    navigate('/');
   };
 
   return (

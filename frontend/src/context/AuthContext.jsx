@@ -74,3 +74,26 @@ export function homePathFor(user) {
   if (user.role === 'instructor') return '/instructor';
   return '/my-courses';
 }
+
+/** Áreas reservadas a um perfil (o resto das páginas serve a qualquer conta) */
+const AREA_ROLES = [
+  ['/admin', ['admin']],
+  ['/instructor', ['instructor', 'admin']],
+  ['/my-courses', ['student']],
+  ['/checkout', ['student']],
+];
+
+/**
+ * Para onde levar a pessoa depois de entrar.
+ * Usa o ?next= só se for um caminho interno que este perfil pode abrir e não for a página inicial;
+ * caso contrário vai para a área do perfil (admin → /admin, instrutor → /instructor, estudante → /my-courses).
+ */
+export function afterLoginPath(user, next) {
+  const home = homePathFor(user);
+  if (!next || !next.startsWith('/') || next.startsWith('//')) return home;
+  const path = next.split(/[?#]/)[0];
+  if (path === '/' || path === '/login' || path === '/register') return home;
+  const area = AREA_ROLES.find(([prefix]) => path === prefix || path.startsWith(prefix + '/'));
+  if (area && !area[1].includes(user.role)) return home;
+  return next;
+}
