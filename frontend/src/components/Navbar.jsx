@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronDown, LayoutDashboard, LogOut, Menu, UserRound, X } from 'lucide-react';
+import { Bell, ChevronDown, LayoutDashboard, LogOut, Menu, Receipt, UserRound, X } from 'lucide-react';
 import Logo from './Logo';
+import NotificationBell from './NotificationBell';
 import { homePathFor, useAuth } from '../context/AuthContext';
 
 const LINKS = [
@@ -60,6 +61,14 @@ function UserMenu({ user, onLogout }) {
           </div>
           <Link role="menuitem" to={homePathFor(user)} onClick={() => setOpen(false)}>
             <LayoutDashboard size={17} /> {user.role === 'student' ? 'Os meus cursos' : 'Painel'}
+          </Link>
+          {user.role === 'student' && (
+            <Link role="menuitem" to="/orders" onClick={() => setOpen(false)}>
+              <Receipt size={17} /> As minhas encomendas
+            </Link>
+          )}
+          <Link role="menuitem" to="/notifications" onClick={() => setOpen(false)}>
+            <Bell size={17} /> Notificações
           </Link>
           <Link role="menuitem" to="/profile" onClick={() => setOpen(false)}>
             <UserRound size={17} /> O meu perfil
@@ -131,6 +140,8 @@ export default function Navbar() {
           )}
         </div>
 
+        {user && <NotificationBell />}
+
         <button
           type="button"
           className="navbar__toggle"
@@ -157,6 +168,11 @@ export default function Navbar() {
               <Link to={homePathFor(user)} className="btn btn--accent btn--block">
                 {user.role === 'student' ? 'Os meus cursos' : 'Painel'}
               </Link>
+              {user.role === 'student' && (
+                <Link to="/orders" className="btn btn--ghost-light btn--block">
+                  As minhas encomendas
+                </Link>
+              )}
               <Link to="/profile" className="btn btn--ghost-light btn--block">
                 O meu perfil
               </Link>

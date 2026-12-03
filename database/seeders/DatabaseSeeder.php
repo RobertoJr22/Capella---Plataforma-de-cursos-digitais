@@ -10,7 +10,16 @@ use Illuminate\Support\Facades\Hash;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Dados de desenvolvimento: um utilizador por perfil e alguns cursos de exemplo.
+     * Vídeos de demonstração (licenças livres) só para testar o leitor em ambiente local.
+     * Em produção, os instrutores carregam os seus próprios vídeos.
+     */
+    private const DEMO_VIDEOS = [
+        'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+        'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4',
+    ];
+
+    /**
+     * Dados de desenvolvimento: um utilizador por perfil e cursos de exemplo de arquitetura.
      * O registo público só cria estudantes, por isso o admin e o instrutor vêm daqui.
      * Palavra-passe de todos: "password" (apenas para ambiente local).
      */
@@ -20,7 +29,7 @@ class DatabaseSeeder extends Seeder
 
         foreach ([
             ['name' => 'Admin Capella', 'email' => 'admin@capella.test', 'role' => 'admin'],
-            ['name' => 'Instrutor Capella', 'email' => 'instrutor@capella.test', 'role' => 'instructor'],
+            ['name' => 'Arq. Instrutor Capella', 'email' => 'instrutor@capella.test', 'role' => 'instructor'],
             ['name' => 'Estudante Capella', 'email' => 'estudante@capella.test', 'role' => 'student'],
         ] as $user) {
             $users[$user['role']] = User::updateOrCreate(
@@ -36,35 +45,50 @@ class DatabaseSeeder extends Seeder
         $instructor = $users['instructor'];
 
         $this->course($instructor, [
-            'title' => 'Produção Musical do Zero',
-            'description' => 'Aprenda a criar, gravar e misturar as suas próprias músicas.',
-            'price' => 25000,
-            'status' => Course::STATUS_PUBLISHED,
-        ], [
-            ['title' => 'Boas-vindas e equipamento', 'is_preview' => true],
-            ['title' => 'Introdução à DAW'],
-            ['title' => 'Gravação de voz'],
-            ['title' => 'Mistura básica'],
-        ]);
-
-        $this->course($instructor, [
-            'title' => 'Introdução ao Design Gráfico',
-            'description' => 'Curso gratuito com os fundamentos de cor, tipografia e composição.',
+            'title' => 'Desenho Técnico de Arquitetura',
+            'description' => "Aprenda a ler e a desenhar plantas, cortes e alçados com rigor.\n\nUm curso prático para quem está a começar: normas, escalas, cotagem e representação, com exercícios em cada aula.",
             'price' => 0,
             'status' => Course::STATUS_PUBLISHED,
         ], [
-            ['title' => 'O que é design gráfico', 'is_preview' => true],
-            ['title' => 'Cor e contraste'],
-            ['title' => 'Tipografia'],
+            ['title' => 'Boas-vindas: o que vai aprender', 'is_preview' => true],
+            ['title' => 'Escalas e instrumentos de desenho'],
+            ['title' => 'Plantas: paredes, vãos e cotagem'],
+            ['title' => 'Cortes e alçados'],
         ]);
 
         $this->course($instructor, [
-            'title' => 'Fotografia com Smartphone',
+            'title' => 'AutoCAD para Arquitetura',
+            'description' => "Do primeiro comando à planta completa de uma moradia.\n\nConfiguração de layers, blocos, cotas, layouts e impressão à escala — tudo aplicado a um projeto real.",
+            'price' => 45000,
+            'status' => Course::STATUS_PUBLISHED,
+        ], [
+            ['title' => 'Apresentação e área de trabalho', 'is_preview' => true],
+            ['title' => 'Comandos de desenho e edição'],
+            ['title' => 'Layers, blocos e cotas'],
+            ['title' => 'Planta de uma moradia T3'],
+            ['title' => 'Layouts e impressão à escala'],
+        ]);
+
+        $this->course($instructor, [
+            'title' => 'Projeto de Moradia: do Conceito ao Licenciamento',
+            'description' => "Acompanhe o desenvolvimento completo de uma moradia unifamiliar.\n\nPrograma, implantação, estudo prévio, anteprojeto e as peças desenhadas necessárias para o licenciamento.",
+            'price' => 75000,
+            'status' => Course::STATUS_PUBLISHED,
+        ], [
+            ['title' => 'Programa e análise do terreno', 'is_preview' => true],
+            ['title' => 'Implantação e orientação solar'],
+            ['title' => 'Estudo prévio'],
+            ['title' => 'Anteprojeto'],
+            ['title' => 'Peças para licenciamento'],
+        ]);
+
+        $this->course($instructor, [
+            'title' => 'Design de Interiores Residencial',
             'description' => 'Rascunho em preparação pelo instrutor.',
-            'price' => 0,
+            'price' => 50000,
             'status' => Course::STATUS_DRAFT,
         ], [
-            ['title' => 'Luz natural'],
+            ['title' => 'Layout e circulação'],
         ]);
     }
 
@@ -77,7 +101,8 @@ class DatabaseSeeder extends Seeder
 
         foreach ($lessons as $i => $lesson) {
             $course->lessons()->create($lesson + [
-                'description' => 'Conteúdo de exemplo da aula.',
+                'description' => 'Conteúdo de exemplo da aula. Veja o vídeo e coloque as suas dúvidas no separador "Dúvidas".',
+                'video_url' => self::DEMO_VIDEOS[$i % count(self::DEMO_VIDEOS)],
                 'order' => $i + 1,
             ]);
         }

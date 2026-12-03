@@ -13,6 +13,13 @@ import Register from './pages/auth/Register';
 import ForgotPassword from './pages/auth/ForgotPassword';
 import ResetPassword from './pages/auth/ResetPassword';
 import NotFound, { ComingSoon } from './pages/NotFound';
+import Checkout from './pages/student/Checkout';
+import Orders from './pages/student/Orders';
+import OrderDetail from './pages/student/OrderDetail';
+import MyCourses from './pages/student/MyCourses';
+import Learn from './pages/student/Learn';
+import Notifications from './pages/student/Notifications';
+import Profile from './pages/student/Profile';
 
 export default function App() {
   return (
@@ -36,14 +43,18 @@ export default function App() {
               <Route path="forgot-password" element={<ForgotPassword />} />
             </Route>
 
-            {/* Área autenticada (próxima etapa) */}
+            {/* Área autenticada */}
             <Route element={<ProtectedRoute />}>
-              <Route path="my-courses" element={<ComingSoon title="Os meus cursos" />} />
-              <Route path="learn/:slug/*" element={<ComingSoon title="Sala de aula" />} />
-              <Route path="checkout/:slug" element={<ComingSoon title="Finalizar compra" />} />
-              <Route path="orders/*" element={<ComingSoon title="Encomendas" />} />
-              <Route path="profile" element={<ComingSoon title="O meu perfil" />} />
-              <Route path="notifications" element={<ComingSoon title="Notificações" />} />
+              <Route path="learn/:slug" element={<Learn />} />
+              <Route path="learn/:slug/lessons/:lessonId" element={<Learn />} />
+              <Route path="orders" element={<Orders />} />
+              <Route path="orders/:id" element={<OrderDetail />} />
+              <Route path="profile" element={<Profile />} />
+              <Route path="notifications" element={<Notifications />} />
+            </Route>
+            <Route element={<ProtectedRoute roles={['student']} />}>
+              <Route path="my-courses" element={<MyCourses />} />
+              <Route path="checkout/:slug" element={<Checkout />} />
             </Route>
             <Route element={<ProtectedRoute roles={['instructor', 'admin']} />}>
               <Route path="instructor/*" element={<ComingSoon title="Painel do instrutor" />} />

@@ -12,6 +12,7 @@ import '@fontsource/cormorant-garamond/500-italic.css';
 import './styles/theme.css';
 import './styles/components.css';
 import './styles/pages.css';
+import './styles/app.css';
 
 import App from './App';
 

@@ -7,7 +7,8 @@ import { CourseCover } from '../components/CourseCard';
 import { EmptyState, Modal, PageLoading } from '../components/ui';
 import NotFound from './NotFound';
 import useReveal from '../hooks/useReveal';
-import { formatDate, formatKz, isFree, plural, toEmbedUrl } from '../utils/format';
+import { formatDate, formatKz, isFree, plural } from '../utils/format';
+import VideoPlayer, { videoSource } from '../components/VideoPlayer';
 
 const ACCESS = ['active', 'completed'];
 
@@ -23,28 +24,26 @@ function PreviewModal({ lessonId, onClose }) {
       .catch((err) => setError(errorMessage(err)));
   }, [lessonId]);
 
-  const embed = lesson && toEmbedUrl(lesson.video_url);
-  const file = lesson?.video_file_url;
+  const source = videoSource(lesson);
 
   return (
     <Modal title={lesson ? lesson.title : 'Pré-visualização'} onClose={onClose}>
       {error && <div className="alert alert--danger">{error}</div>}
       {!lesson && !error && <PageLoading />}
       {lesson && (
-        <div className="video-frame">
-          {file ? (
-            // eslint-disable-next-line jsx-a11y/media-has-caption
-            <video src={file} controls autoPlay controlsList="nodownload" />
-          ) : embed ? (
-            <iframe src={embed} title={lesson.title} allow="autoplay; encrypted-media; fullscreen" allowFullScreen />
-          ) : lesson.video_url ? (
-            <a href={lesson.video_url} target="_blank" rel="noreferrer" className="btn btn--light">
-              Abrir vídeo
-            </a>
-          ) : (
-            <p className="muted">Esta aula ainda não tem vídeo.</p>
-          )}
-        </div>
+        source ? (
+          <VideoPlayer source={source} autoPlay title={lesson.title} />
+        ) : (
+          <div className="video-frame">
+            {lesson.video_url ? (
+              <a href={lesson.video_url} target="_blank" rel="noreferrer" className="btn btn--light">
+                Abrir vídeo
+              </a>
+            ) : (
+              <p className="muted">Esta aula ainda não tem vídeo.</p>
+            )}
+          </div>
+        )
       )}
     </Modal>
   );
