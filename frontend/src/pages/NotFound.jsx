@@ -5,8 +5,8 @@ export default function NotFound() {
     <section className="notice-page section--dark blueprint">
       <div className="notice-page__inner">
         <span className="notice-page__code">404</span>
-        <h1 className="h2">Esta página não está na planta</h1>
-        <p className="lead">O endereço pode ter mudado ou já não existir.</p>
+        <h1 className="h2">Página não encontrada</h1>
+        <p className="lead">O endereço pode estar errado ou a página já não existe.</p>
         <div className="hero__actions">
           <Link to="/" className="btn btn--accent">
             Voltar ao início
@@ -27,7 +27,7 @@ export function ComingSoon({ title = 'Em construção' }) {
       <div className="notice-page__inner">
         <span className="eyebrow">Brevemente</span>
         <h1 className="h2">{title}</h1>
-        <p className="lead muted">Esta área da plataforma está a ser preparada e fica disponível muito em breve.</p>
+        <p className="lead muted">Esta parte da plataforma ainda está a ser preparada.</p>
         <Link to="/courses" className="btn">
           Ver cursos
         </Link>

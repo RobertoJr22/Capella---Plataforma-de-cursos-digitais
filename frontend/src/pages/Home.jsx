@@ -22,12 +22,12 @@ function Hero() {
         <div className="hero__copy">
           <span className="eyebrow reveal">Atelier de arquitetura · Escola de projeto</span>
           <h1 className="display reveal" style={{ '--delay': '0.08s' }}>
-            Desenhamos espaços. <br />
-            <span className="italic-accent">Ensinamos</span> a construí-los.
+            Projetos de arquitetura <br />
+            e <span className="italic-accent">cursos</span> de desenho.
           </h1>
           <p className="lead reveal" style={{ '--delay': '0.16s' }}>
-            Na {SITE.name} criamos projetos de arquitetura e plantas à medida — e partilhamos a experiência
-            do atelier em cursos para estudantes e profissionais.
+            Na {SITE.name} fazemos projetos e plantas para casas e empresas. Também damos cursos para estudantes e
+            profissionais que querem aprender a desenhar e a projetar.
           </p>
           <div className="hero__actions reveal" style={{ '--delay': '0.24s' }}>
             <Link to="/courses" className="btn btn--accent">
@@ -90,21 +90,21 @@ function About() {
         <div className="about__copy">
           <span className="eyebrow reveal">O atelier</span>
           <h2 className="h2 reveal">
-            Arquitetura feita com rigor, <span className="italic-accent">ensinada com paixão</span>.
+            Um atelier que também <span className="italic-accent">dá aulas</span>.
           </h2>
           <p className="lead reveal">
-            Somos uma equipa de arquitetos que começou por formar alunos em sala. Hoje juntamos dois mundos: o
-            trabalho de atelier — projetos, plantas e interiores — e uma plataforma onde qualquer pessoa pode
-            aprender connosco, ao seu ritmo.
+            Somos uma equipa de arquitetos e começámos a dar formação em sala. Hoje fazemos projetos, plantas e
+            interiores para os nossos clientes e temos esta plataforma, onde pode fazer os nossos cursos quando
+            lhe der jeito.
           </p>
           <div className="about__stats reveal">
             <div>
-              <strong>Do esboço</strong>
-              <span>à obra concluída</span>
+              <strong>Projeto e obra</strong>
+              <span>acompanhamos as duas fases</span>
             </div>
             <div>
-              <strong>Presencial</strong>
-              <span>e agora online</span>
+              <strong>Cursos</strong>
+              <span>em sala e online</span>
             </div>
           </div>
           <Link to="/about" className="link-arrow reveal">
@@ -123,10 +123,10 @@ function Services() {
         <div className="section-header section-header--split">
           <div className="stack">
             <span className="eyebrow reveal">Serviços</span>
-            <h2 className="h2 reveal">O que fazemos por si</h2>
+            <h2 className="h2 reveal">O que fazemos</h2>
           </div>
           <p className="lead reveal">
-            Do primeiro esboço ao licenciamento, acompanhamos cada fase do seu projeto com a mesma atenção ao detalhe.
+            Pode pedir-nos só as plantas ou o projeto completo. Em qualquer caso, fala sempre com o arquiteto que está a desenhar.
           </p>
         </div>
 
@@ -159,7 +159,7 @@ function Process() {
       <div className="container">
         <div className="section-header">
           <span className="eyebrow reveal">Como trabalhamos</span>
-          <h2 className="h2 reveal">Um processo claro, do início ao fim</h2>
+          <h2 className="h2 reveal">Como funciona um projeto</h2>
         </div>
         <ol className="process">
           {PROCESS.map((p, i) => (
@@ -211,10 +211,10 @@ function FeaturedCourses() {
 }
 
 const PLATFORM_FEATURES = [
-  { icon: MonitorPlay, title: 'Aulas em vídeo', text: 'Assista quando e onde quiser, no computador ou no telemóvel.' },
-  { icon: FileText, title: 'Materiais de apoio', text: 'Plantas, exercícios e documentos para descarregar.' },
-  { icon: MessageCircleQuestion, title: 'Dúvidas com os professores', text: 'Pergunte em cada aula e receba resposta dos arquitetos.' },
-  { icon: TrendingUp, title: 'Progresso guardado', text: 'Continue exatamente onde ficou, aula a aula.' },
+  { icon: MonitorPlay, title: 'Aulas em vídeo', text: 'Veja as aulas no computador ou no telemóvel, à hora que preferir.' },
+  { icon: FileText, title: 'Materiais de apoio', text: 'Cada aula pode trazer plantas, exercícios e outros ficheiros.' },
+  { icon: MessageCircleQuestion, title: 'Dúvidas com os professores', text: 'Deixe a sua pergunta na aula e um dos arquitetos responde.' },
+  { icon: TrendingUp, title: 'Progresso guardado', text: 'Quando voltar, continua na aula onde parou.' },
 ];
 
 function Platform() {
@@ -224,11 +224,10 @@ function Platform() {
         <div className="platform__copy">
           <span className="eyebrow reveal">A plataforma</span>
           <h2 className="h2 reveal">
-            Da sala de aula <span className="italic-accent">para o seu ecrã</span>
+            Os nossos cursos, <span className="italic-accent">agora online</span>
           </h2>
           <p className="lead reveal">
-            Os cursos que davam fama ao atelier, agora online. Crie a sua conta gratuita e comece por um dos cursos
-            gratuitos.
+            Os cursos que damos em sala estão também aqui. A conta é gratuita e há cursos gratuitos para começar.
           </p>
           <div className="hero__actions reveal">
             <Link to="/register" className="btn btn--accent">
@@ -260,7 +259,7 @@ function ContactCta() {
           <div className="stack">
             <span className="eyebrow">Fale connosco</span>
             <h2 className="h2">Tem um projeto em mente?</h2>
-            <p className="lead">Conte-nos a sua ideia. Respondemos com uma proposta à medida, sem compromisso.</p>
+            <p className="lead">Conte-nos o que precisa. Respondemos com um orçamento, sem compromisso.</p>
           </div>
           <div className="cta__actions">
             <Link to="/contact" className="btn">

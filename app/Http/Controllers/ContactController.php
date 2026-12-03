@@ -40,7 +40,7 @@ class ContactController extends Controller
         Notification::send(Recipients::admins(), new NewContactMessageNotification($contact));
 
         return response()->json([
-            'message' => 'Obrigado! Recebemos a sua mensagem e entraremos em contacto brevemente.',
+            'message' => 'Obrigado. Recebemos a sua mensagem e vamos responder em breve.',
         ], 201);
     }
 

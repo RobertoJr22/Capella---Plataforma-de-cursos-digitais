@@ -47,7 +47,7 @@ function UserForm({ user, onClose, onSaved }) {
     try {
       if (editing) await api.put(`/admin/users/${user.id}`, payload);
       else await api.post('/admin/users', payload);
-      onSaved(editing ? 'Conta atualizada.' : 'Conta criada. Partilhe o email e a palavra-passe com a pessoa — ela pode alterá-la no perfil.');
+      onSaved(editing ? 'Conta atualizada.' : 'Conta criada. Envie o email e a palavra-passe à pessoa. Depois ela pode mudar a palavra-passe no perfil.');
     } catch (err) {
       if (err.response?.status === 422 && err.response.data?.errors) setErrors(fieldErrors(err));
       else setError(errorMessage(err));

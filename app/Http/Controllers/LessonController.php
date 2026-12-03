@@ -100,7 +100,7 @@ class LessonController extends Controller
         $course = Course::find($validated['course_id']);
 
         if (!Auth::user()->canManageCourse($course)) {
-            return response()->json(['message' => 'Você não tem permissão para adicionar aulas neste curso'], 403);
+            return response()->json(['message' => 'Não tem permissão para adicionar aulas a este curso'], 403);
         }
 
         $lesson = new Lesson(collect($validated)->only(['course_id', 'title', 'description', 'video_url', 'is_preview'])->all());
@@ -120,7 +120,7 @@ class LessonController extends Controller
         }
 
         return response()->json([
-            'message' => 'Aula criada com sucesso!',
+            'message' => 'Aula criada',
             'lesson' => $this->present($lesson),
         ], 201);
     }
@@ -138,7 +138,7 @@ class LessonController extends Controller
         }
 
         if (!Auth::user()->canManageCourse($lesson->course)) {
-            return response()->json(['message' => 'Você não pode editar aulas de outro instrutor'], 403);
+            return response()->json(['message' => 'Não pode editar aulas de outro instrutor'], 403);
         }
 
         $validated = $request->validate([
@@ -172,7 +172,7 @@ class LessonController extends Controller
         $lesson->save();
 
         return response()->json([
-            'message' => 'Aula atualizada com sucesso!',
+            'message' => 'Aula atualizada',
             'lesson' => $this->present($lesson),
         ]);
     }
@@ -189,14 +189,14 @@ class LessonController extends Controller
         }
 
         if (!Auth::user()->canManageCourse($lesson->course)) {
-            return response()->json(['message' => 'Sem permissão para excluir esta aula'], 403);
+            return response()->json(['message' => 'Sem permissão para apagar esta aula'], 403);
         }
 
         $this->deleteFile($lesson->video_path);
         $this->deleteFile($lesson->attachment);
         $lesson->delete();
 
-        return response()->json(['message' => 'Aula excluída com sucesso!']);
+        return response()->json(['message' => 'Aula apagada']);
     }
 
     /**

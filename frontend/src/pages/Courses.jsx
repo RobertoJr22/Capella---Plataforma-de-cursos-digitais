@@ -59,7 +59,7 @@ export default function Courses() {
             Cursos <span className="italic-accent">online</span>
           </>
         }
-        lead="Aprenda com os arquitetos da KAPELLA Studio, ao seu ritmo, com materiais de apoio e acompanhamento nas dúvidas."
+        lead="Cursos dados pelos arquitetos da KAPELLA Studio. Faz as aulas quando quiser e pode tirar dúvidas em cada uma."
         crumbs={[{ label: 'Cursos' }]}
       />
 
@@ -97,7 +97,7 @@ export default function Courses() {
             <EmptyState
               icon={SearchX}
               title="Nenhum curso encontrado"
-              text={q || free ? 'Experimente outra pesquisa ou remova os filtros.' : 'Novos cursos estão a caminho. Volte em breve!'}
+              text={q || free ? 'Experimente outra pesquisa ou remova os filtros.' : 'Ainda não há cursos disponíveis. Estamos a preparar os primeiros.'}
               action={
                 (q || free) && (
                   <button

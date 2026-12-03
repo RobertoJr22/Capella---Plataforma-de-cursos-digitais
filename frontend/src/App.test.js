@@ -15,5 +15,5 @@ jest.mock('./api/client', () => {
 
 test('mostra a página inicial da KAPELLA Studio', () => {
   render(<App />);
-  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Desenhamos espaços/i);
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Projetos de arquitetura/i);
 });

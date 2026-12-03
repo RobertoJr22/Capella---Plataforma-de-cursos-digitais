@@ -11,7 +11,7 @@ class OrderApprovedNotification extends AppNotification
 
     public function type(): string { return 'order_approved'; }
 
-    protected function title(): string { return 'Pagamento confirmado — bom estudo!'; }
+    protected function title(): string { return 'Pagamento confirmado. Bom estudo!'; }
 
     protected function message(): string
     {

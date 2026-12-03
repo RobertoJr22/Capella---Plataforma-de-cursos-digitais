@@ -10,7 +10,7 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
       <aside className="auth__aside section--dark blueprint" aria-hidden="true">
         <LogoMark variant="light" size={72} />
         <p className="auth__quote">
-          Aprender a desenhar é aprender a <span className="italic-accent">ver o espaço</span>.
+          Cursos de desenho e projeto dados por <span className="italic-accent">arquitetos</span>.
         </p>
         <span className="muted">{SITE.name} · {SITE.tagline}</span>
       </aside>

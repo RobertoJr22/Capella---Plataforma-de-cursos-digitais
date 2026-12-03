@@ -5,9 +5,9 @@ import { SITE } from '../config/site';
 import useReveal from '../hooks/useReveal';
 
 const VALUES = [
-  { icon: Ruler, title: 'Rigor', text: 'Cada linha tem uma razão. Desenhamos com precisão para que a obra corra sem surpresas.' },
-  { icon: Compass, title: 'Identidade', text: 'Projetos pensados para o lugar, o clima e as pessoas que os vão viver.' },
-  { icon: HeartHandshake, title: 'Partilha', text: 'Ensinamos o que fazemos todos os dias no atelier — sem segredos.' },
+  { icon: Ruler, title: 'Rigor', text: 'Desenhamos com cuidado para que a obra não tenha surpresas nem custos que não estavam previstos.' },
+  { icon: Compass, title: 'Identidade', text: 'Cada projeto tem em conta o terreno, o clima de Luanda e a família ou empresa que vai usar o espaço.' },
+  { icon: HeartHandshake, title: 'Partilha', text: 'Nos cursos ensinamos o mesmo que fazemos todos os dias no atelier.' },
 ];
 
 export default function About() {
@@ -19,10 +19,10 @@ export default function About() {
         eyebrow="Sobre nós"
         title={
           <>
-            Um atelier que <span className="italic-accent">ensina</span>
+            Quem <span className="italic-accent">somos</span>
           </>
         }
-        lead={`A ${SITE.name} nasceu da vontade de formar novos profissionais e cresceu para um atelier completo de arquitetura.`}
+        lead={`A ${SITE.name} começou por dar cursos de desenho e projeto. Com o tempo passou a ser também um atelier de arquitetura.`}
         crumbs={[{ label: 'Sobre' }]}
       />
 
@@ -30,14 +30,14 @@ export default function About() {
         <div className="container about">
           <div className="about__copy">
             <span className="eyebrow reveal">A nossa história</span>
-            <h2 className="h2 reveal">Começámos em sala de aula.</h2>
+            <h2 className="h2 reveal">Começámos a dar aulas</h2>
             <p className="lead reveal">
-              Durante anos, a {SITE.name} formou alunos em cursos presenciais de desenho e projeto. Com essa experiência
-              nasceu o atelier: projetos de arquitetura, plantas e interiores para clientes particulares e empresas.
+              Durante anos, a {SITE.name} deu cursos presenciais de desenho e projeto. Foi daí que nasceu o atelier, que
+              hoje faz projetos de arquitetura, plantas e interiores para particulares e empresas.
             </p>
             <p className="reveal">
-              Hoje levamos os cursos para o online, para que qualquer pessoa — em Luanda ou fora dela — possa aprender
-              connosco, ao seu ritmo, com o acompanhamento dos nossos arquitetos.
+              Agora os cursos também estão online. Pode fazê-los de Luanda ou de outra cidade, ao seu ritmo, e tirar
+              dúvidas com os nossos arquitetos.
             </p>
           </div>
           <div className="grid">
@@ -60,9 +60,9 @@ export default function About() {
         <div className="container">
           <div className="cta reveal">
             <div className="stack">
-              <span className="eyebrow">Trabalhe connosco</span>
-              <h2 className="h2">Projeto ou formação?</h2>
-              <p className="lead">Escolha o seu caminho — estamos aqui para ajudar.</p>
+              <span className="eyebrow">Contacto</span>
+              <h2 className="h2">Precisa de um projeto ou quer fazer um curso?</h2>
+              <p className="lead">Fale connosco ou veja os cursos que temos disponíveis.</p>
             </div>
             <div className="cta__actions">
               <Link to="/contact" className="btn">

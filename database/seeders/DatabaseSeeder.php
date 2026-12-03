@@ -28,9 +28,9 @@ class DatabaseSeeder extends Seeder
         $users = [];
 
         foreach ([
-            ['name' => 'Admin Capella', 'email' => 'admin@capella.test', 'role' => 'admin'],
-            ['name' => 'Arq. Instrutor Capella', 'email' => 'instrutor@capella.test', 'role' => 'instructor'],
-            ['name' => 'Estudante Capella', 'email' => 'estudante@capella.test', 'role' => 'student'],
+            ['name' => 'Admin KAPELLA', 'email' => 'admin@capella.test', 'role' => 'admin'],
+            ['name' => 'Arq. Instrutor KAPELLA', 'email' => 'instrutor@capella.test', 'role' => 'instructor'],
+            ['name' => 'Estudante KAPELLA', 'email' => 'estudante@capella.test', 'role' => 'student'],
         ] as $user) {
             $users[$user['role']] = User::updateOrCreate(
                 ['email' => $user['email']],
@@ -58,7 +58,7 @@ class DatabaseSeeder extends Seeder
 
         $this->course($instructor, [
             'title' => 'AutoCAD para Arquitetura',
-            'description' => "Do primeiro comando à planta completa de uma moradia.\n\nConfiguração de layers, blocos, cotas, layouts e impressão à escala — tudo aplicado a um projeto real.",
+            'description' => "Do primeiro comando à planta completa de uma moradia.\n\nConfiguração de layers, blocos, cotas, layouts e impressão à escala, sempre aplicados a um projeto real.",
             'price' => 45000,
             'status' => Course::STATUS_PUBLISHED,
         ], [

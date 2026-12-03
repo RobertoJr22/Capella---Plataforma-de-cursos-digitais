@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use App\Models\Order;
 
-/** 💳 Admin: estudante enviou comprovativo — pagamento por confirmar. */
+/** Admin: o estudante enviou o comprovativo e o pagamento está por confirmar. */
 class PaymentProofUploadedNotification extends AppNotification
 {
     public function __construct(private Order $order) {}

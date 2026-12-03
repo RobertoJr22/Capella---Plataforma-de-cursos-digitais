@@ -126,7 +126,7 @@ class CourseController extends Controller
         $course->save();
 
         return response()->json([
-            'message' => 'Curso criado com sucesso (rascunho)',
+            'message' => 'Curso criado como rascunho',
             'course' => $course,
         ], 201);
     }
@@ -260,7 +260,7 @@ class CourseController extends Controller
 
         if ($course->enrollments()->exists() || $course->orders()->exists()) {
             return response()->json([
-                'message' => 'Não é possível excluir este curso porque tem matrículas ou encomendas. Retire-o da loja em vez disso.',
+                'message' => 'Não é possível apagar este curso porque tem matrículas ou encomendas. Retire-o da loja em vez disso.',
             ], 400);
         }
 
@@ -272,6 +272,6 @@ class CourseController extends Controller
 
         Storage::deleteDirectory("courses/{$course->id}"); // vídeos e materiais das aulas
 
-        return response()->json(['message' => 'Curso removido com sucesso']);
+        return response()->json(['message' => 'Curso apagado']);
     }
 }

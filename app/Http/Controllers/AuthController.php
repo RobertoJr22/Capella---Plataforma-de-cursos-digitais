@@ -22,7 +22,7 @@ class AuthController extends Controller
 
         // Verifica se já existe email
         if (User::where('email', $data['email'])->exists()) {
-            return response()->json(['message' => 'Email já registrado'], 409);
+            return response()->json(['message' => 'Este email já está registado'], 409);
         }
 
         $user = User::create([
@@ -37,7 +37,7 @@ class AuthController extends Controller
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
-            'message' => 'Registro bem sucedido',
+            'message' => 'Conta criada',
             'user' => $user,
             'access_token' => $token,
             'token_type' => 'Bearer',
@@ -54,7 +54,7 @@ class AuthController extends Controller
         $user = User::where('email', $data['email'])->first();
 
         if (!$user || !Hash::check($data['password'], $user->password)) {
-            return response()->json(['message' => 'Credenciais inválidas'], 401);
+            return response()->json(['message' => 'Email ou palavra-passe incorretos'], 401);
         }
 
         $token = $user->createToken('auth_token')->plainTextToken;
@@ -76,7 +76,7 @@ class AuthController extends Controller
         $request->user()->currentAccessToken()->delete();
 
         return response()->json([
-            'message' => 'Logout realizado com sucesso'
+            'message' => 'Sessão terminada'
         ], 200);
     }
 
@@ -119,8 +119,8 @@ class AuthController extends Controller
 
         if (!Hash::check($request->current_password, $user->password)) {
             return response()->json([
-                'message' => 'A palavra-passe actual está incorrecta',
-                'errors' => ['current_password' => ['A palavra-passe actual está incorrecta']],
+                'message' => 'A palavra-passe atual está incorreta',
+                'errors' => ['current_password' => ['A palavra-passe atual está incorreta']],
             ], 422);
         }
 
@@ -128,7 +128,7 @@ class AuthController extends Controller
 
         $user->tokens()->where('id', '!=', $user->currentAccessToken()?->id)->delete();
 
-        return response()->json(['message' => 'Palavra-passe alterada com sucesso']);
+        return response()->json(['message' => 'Palavra-passe alterada']);
     }
 
     /**

@@ -284,7 +284,7 @@ export default function OrderDetail() {
         {/* Recibo (só aparece na impressão) */}
         {order.status === 'paid' && (
           <div className="receipt" aria-hidden="true">
-            <h2>{SITE.name} — Recibo de compra</h2>
+            <h2>Recibo de compra · {SITE.name}</h2>
             <p>Referência: {order.reference}</p>
             <p>Cliente: {order.user?.name} ({order.user?.email})</p>
             <p>Curso: {order.course?.title}</p>

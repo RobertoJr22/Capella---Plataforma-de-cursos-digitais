@@ -110,7 +110,7 @@ class OrderController extends Controller
         $user->notify(new OrderCreatedNotification($order));
 
         return response()->json([
-            'message' => 'Encomenda criada. Efectue o pagamento e envie o comprovativo.',
+            'message' => 'Encomenda criada. Faça o pagamento e envie o comprovativo.',
             'order' => $order->withoutRelations(),
             'payment_instructions' => $order->paymentInstructions(),
         ], 201);

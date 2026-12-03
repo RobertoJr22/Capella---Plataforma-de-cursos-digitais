@@ -22,7 +22,7 @@ export function LogoMark({ variant = 'light', size = 40, className = '' }) {
 
 export default function Logo({ variant = 'light', to = '/', onClick }) {
   return (
-    <Link to={to} className={`logo logo--${variant}`} onClick={onClick} aria-label={`${SITE.name} — início`}>
+    <Link to={to} className={`logo logo--${variant}`} onClick={onClick} aria-label={`${SITE.name}, página inicial`}>
       <LogoMark variant={variant} size={44} />
       <span className="logo__text">
         <span className="logo__name">KAPELLA</span>

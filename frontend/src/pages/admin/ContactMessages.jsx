@@ -116,7 +116,7 @@ export function ContactMessageDetail() {
   if (!m) return <PageLoading />;
 
   const phone = m.phone?.replace(/[^\d+]/g, '');
-  const reply = `mailto:${m.email}?subject=${encodeURIComponent(`KAPELLA Studio — ${m.subject_label}`)}&body=${encodeURIComponent(`Olá ${firstName(m.name)},\n\n`)}`;
+  const reply = `mailto:${m.email}?subject=${encodeURIComponent(`KAPELLA Studio: ${m.subject_label}`)}&body=${encodeURIComponent(`Olá ${firstName(m.name)},\n\n`)}`;
 
   return (
     <div className="stack-lg">

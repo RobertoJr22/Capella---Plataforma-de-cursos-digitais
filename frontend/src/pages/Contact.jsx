@@ -113,7 +113,7 @@ export default function Contact() {
             Vamos <span className="italic-accent">conversar</span>
           </>
         }
-        lead="Tem um projeto, precisa de plantas ou quer saber mais sobre os cursos? Escreva-nos — respondemos em até 2 dias úteis."
+        lead="Tem um projeto, precisa de plantas ou quer saber mais sobre os cursos? Escreva-nos e respondemos em até 2 dias úteis."
         crumbs={[{ label: 'Contacto' }]}
       />
 

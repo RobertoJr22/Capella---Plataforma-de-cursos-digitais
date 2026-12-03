@@ -83,7 +83,7 @@ class EnrollmentController extends Controller
         );
 
         return response()->json([
-            'message' => 'Inscrição efectuada com sucesso!',
+            'message' => 'Inscrição feita',
             'enrollment' => $enrollment,
         ], 201);
     }
@@ -111,7 +111,7 @@ class EnrollmentController extends Controller
             $enrollment->student->notify(new EnrollmentStatusChangedNotification($enrollment->load('course')));
         }
 
-        return response()->json(['message' => 'Status atualizado com sucesso', 'enrollment' => $enrollment]);
+        return response()->json(['message' => 'Estado atualizado', 'enrollment' => $enrollment]);
     }
 
     /**
@@ -129,7 +129,7 @@ class EnrollmentController extends Controller
 
         $enrollment->delete();
 
-        return response()->json(['message' => 'Matrícula excluída com sucesso']);
+        return response()->json(['message' => 'Matrícula apagada']);
     }
 
     /**

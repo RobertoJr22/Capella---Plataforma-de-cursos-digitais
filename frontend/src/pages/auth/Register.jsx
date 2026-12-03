@@ -42,7 +42,7 @@ export default function Register() {
   return (
     <AuthLayout
       title="Criar conta"
-      subtitle="Gratuita. Comece pelos cursos gratuitos e avance ao seu ritmo."
+      subtitle="A conta é gratuita. Depois pode inscrever-se nos cursos gratuitos ou comprar outros."
       footer={
         <span>
           Já tem conta? <Link to={`/login${keepNext}`}>Entrar</Link>

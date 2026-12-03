@@ -13,10 +13,10 @@ export default function Services() {
         eyebrow="Serviços"
         title={
           <>
-            Do esboço <span className="italic-accent">à obra</span>
+            O que <span className="italic-accent">fazemos</span>
           </>
         }
-        lead="Projetos de arquitetura, plantas, interiores e formação — com o rigor de um atelier e a proximidade de uma equipa pequena."
+        lead="Fazemos projetos de arquitetura, plantas e interiores, e damos cursos. Somos uma equipa pequena e acompanhamos cada cliente de perto."
         crumbs={[{ label: 'Serviços' }]}
       />
 
@@ -53,7 +53,7 @@ export default function Services() {
         <div className="container">
           <div className="section-header">
             <span className="eyebrow reveal">Como trabalhamos</span>
-            <h2 className="h2 reveal">Quatro fases, uma só equipa</h2>
+            <h2 className="h2 reveal">As fases de um projeto</h2>
           </div>
           <ol className="process">
             {PROCESS.map((p, i) => (
@@ -70,8 +70,8 @@ export default function Services() {
         <div className="container">
           <div className="cta reveal">
             <div className="stack">
-              <span className="eyebrow">Orçamento sem compromisso</span>
-              <h2 className="h2">Vamos falar do seu projeto?</h2>
+              <span className="eyebrow">Orçamento gratuito</span>
+              <h2 className="h2">Fale-nos do seu projeto</h2>
             </div>
             <div className="cta__actions">
               <Link to="/contact" className="btn">

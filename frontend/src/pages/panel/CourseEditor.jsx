@@ -143,7 +143,7 @@ function DetailsForm({ course, onSaved }) {
         ) : (
           course && (
             <p className="muted small">
-              Preço: <strong>{isFree(course) ? 'Gratuito' : formatKz(course.price)}</strong> — definido pela administração.
+              Preço: <strong>{isFree(course) ? 'Gratuito' : formatKz(course.price)}</strong> (definido pela administração)
             </p>
           )
         )}
