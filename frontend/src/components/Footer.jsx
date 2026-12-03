@@ -44,6 +44,7 @@ export default function Footer() {
               <li><Link to="/register">Criar conta</Link></li>
               <li><Link to="/login">Entrar</Link></li>
               <li><Link to="/about">Sobre o atelier</Link></li>
+              <li><Link to="/help">Ajuda</Link></li>
             </ul>
           </div>
 
@@ -63,7 +64,12 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <span>© {new Date().getFullYear()} {SITE.name}. Todos os direitos reservados.</span>
-          <Link to="/contact" className="link-arrow">Fale connosco</Link>
+          <nav className="footer__legal" aria-label="Informação legal">
+            <Link to="/help">Ajuda</Link>
+            <Link to="/terms#termos">Termos de utilização</Link>
+            <Link to="/terms#privacidade">Privacidade</Link>
+            <Link to="/contact">Fale connosco</Link>
+          </nav>
         </div>
       </div>
     </footer>

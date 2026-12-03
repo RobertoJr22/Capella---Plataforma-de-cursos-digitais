@@ -15,6 +15,7 @@ import './styles/pages.css';
 import './styles/app.css';
 import './styles/panel.css';
 import './styles/portfolio.css';
+import './styles/info.css';
 
 import App from './App';
 

@@ -15,6 +15,8 @@ import Register from './pages/auth/Register';
 import ForgotPassword from './pages/auth/ForgotPassword';
 import ResetPassword from './pages/auth/ResetPassword';
 import NotFound from './pages/NotFound';
+import Help from './pages/Help';
+import Legal from './pages/Legal';
 import PanelLayout from './components/PanelLayout';
 import ManageCourses from './pages/panel/ManageCourses';
 import CourseEditor from './pages/panel/CourseEditor';
@@ -48,6 +50,8 @@ export default function App() {
               <Route path="portfolio/:slug" element={<ProjectDetail />} />
               <Route path="about" element={<About />} />
               <Route path="contact" element={<Contact />} />
+              <Route path="help" element={<Help />} />
+              <Route path="terms" element={<Legal />} />
               <Route path="courses" element={<Courses />} />
               <Route path="courses/:slug" element={<CourseDetail />} />
               <Route path="reset-password" element={<ResetPassword />} />
