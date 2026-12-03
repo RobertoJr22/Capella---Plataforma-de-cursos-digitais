@@ -51,12 +51,13 @@ class Lesson extends Model
      * Links temporários (assinados) para o vídeo e o material carregados.
      * O <video> do browser não envia o token Bearer, por isso usa-se URL assinado.
      */
-    public function mediaUrls(int $minutes = 120): array
+    public function mediaUrls(?string $viewerIp = null, int $minutes = 120): array
     {
+        // o link fica ligado à rede de quem o pediu: copiado para outro sítio (site de downloads, outra pessoa) é recusado
         $sign = fn (string $type) => URL::temporarySignedRoute(
             'lessons.media',
             now()->addMinutes($minutes),
-            ['lesson' => $this->id, 'type' => $type]
+            ['lesson' => $this->id, 'type' => $type, 'v' => self::viewerKey($viewerIp ?? request()->ip())]
         );
 
         return [
@@ -74,5 +75,19 @@ class Lesson extends Model
     public function questions()
     {
         return $this->hasMany(Question::class);
+    }
+
+    /**
+     * Identificador curto e não reversível da rede do utilizador.
+     * Em IPv6 usa-se o prefixo /64, porque o telemóvel muda os últimos blocos do endereço com frequência.
+     */
+    public static function viewerKey(?string $ip): string
+    {
+        $ip = (string) $ip;
+        if (str_contains($ip, ':') && ($packed = @inet_pton($ip)) !== false) {
+            $ip = bin2hex(substr($packed, 0, 8));
+        }
+
+        return substr(hash_hmac('sha256', $ip, (string) config('app.key')), 0, 16);
     }
 }

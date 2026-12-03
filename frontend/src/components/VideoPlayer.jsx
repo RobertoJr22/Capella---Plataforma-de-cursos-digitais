@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Plyr from 'plyr';
 import 'plyr/dist/plyr.css';
+import { useAuth } from '../context/AuthContext';
 
 const FILE_EXT = /\.(mp4|webm|ogv|ogg|mov|m4v)(\?|#|$)/i;
 
@@ -60,11 +61,49 @@ const I18N = {
 };
 
 /**
+ * Marca de água com o nome e o email de quem está a ver. Muda de sítio a cada poucos segundos,
+ * para que uma gravação do ecrã mostre sempre de que conta saiu o vídeo.
+ * Fica dentro do contentor do Plyr, por isso continua visível em ecrã inteiro.
+ */
+function addWatermark(container, text) {
+  const mark = document.createElement('div');
+  mark.className = 'video-watermark';
+  mark.setAttribute('aria-hidden', 'true');
+  mark.textContent = text;
+  container.appendChild(mark);
+
+  const move = () => {
+    mark.style.opacity = '0';
+    window.setTimeout(() => {
+      mark.style.top = `${8 + Math.random() * 70}%`;
+      mark.style.left = `${4 + Math.random() * 52}%`;
+      mark.style.opacity = '';
+    }, 400);
+  };
+  move();
+  const timer = window.setInterval(move, 7000);
+
+  // se alguém apagar a marca pelas ferramentas do browser, volta a ser posta
+  const guard = new MutationObserver(() => {
+    if (!mark.isConnected) container.appendChild(mark);
+  });
+  guard.observe(container, { childList: true });
+
+  return () => {
+    window.clearInterval(timer);
+    guard.disconnect();
+    mark.remove();
+  };
+}
+
+/**
  * Leitor de vídeo (Plyr). O elemento é criado fora do React, porque o Plyr
  * reorganiza o DOM; o React só gere o contentor.
  */
 export default function VideoPlayer({ source, onEnded, autoPlay = false, title }) {
+  const { user } = useAuth();
   const box = useRef(null);
+  const watermark = user ? `${user.name} · ${user.email}` : '';
   const endedRef = useRef(onEnded);
   endedRef.current = onEnded;
 
@@ -97,6 +136,8 @@ export default function VideoPlayer({ source, onEnded, autoPlay = false, title }
       i18n: I18N,
       speed: { selected: 1, options: [0.75, 1, 1.25, 1.5, 1.75, 2] },
       keyboard: { focused: true, global: false },
+      // no iPhone o ecrã inteiro nativo esconderia a marca de água; usa-se o do próprio leitor
+      fullscreen: { enabled: true, fallback: true, iosNative: false },
       youtube: { noCookie: true, rel: 0, modestbranding: 1 },
       title,
       // ícones servidos pelo próprio site (por omissão o Plyr vai buscá-los a cdn.plyr.io)
@@ -104,7 +145,17 @@ export default function VideoPlayer({ source, onEnded, autoPlay = false, title }
     });
     player.on('ended', () => endedRef.current && endedRef.current());
 
+    let removeMark = null;
+    if (watermark) {
+      const attach = () => {
+        if (!removeMark && player.elements?.container) removeMark = addWatermark(player.elements.container, watermark);
+      };
+      attach();
+      player.on('ready', attach);
+    }
+
     return () => {
+      if (removeMark) removeMark();
       try {
         player.destroy();
       } catch {
@@ -113,7 +164,7 @@ export default function VideoPlayer({ source, onEnded, autoPlay = false, title }
       container.innerHTML = '';
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, watermark]);
 
   return <div className="video-player" ref={box} />;
 }

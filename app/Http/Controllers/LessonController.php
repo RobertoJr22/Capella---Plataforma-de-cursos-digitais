@@ -203,15 +203,53 @@ class LessonController extends Controller
      * 🎬 Entrega o vídeo/material através de um URL assinado e temporário (ver Lesson::mediaUrls).
      * O vídeo é servido com suporte a "Range" para o leitor poder avançar/recuar.
      */
-    public function media(Lesson $lesson, string $type)
+    public function media(Request $request, Lesson $lesson, string $type)
     {
+        // link pedido noutra rede (ex.: colado num site de downloads): recusado
+        abort_unless(hash_equals(Lesson::viewerKey($request->ip()), (string) $request->query('v')), 403, 'Este link de vídeo já não é válido. Abra a aula outra vez na plataforma.');
+
+        // vídeo incorporado ou aberto a partir de outro site: recusado
+        abort_if($this->fromOtherSite($request), 403, 'O vídeo só pode ser visto na plataforma.');
+
         $path = $type === 'video' ? $lesson->video_path : $lesson->attachment;
 
         abort_unless($path && Storage::exists($path), 404);
 
-        return $type === 'video'
-            ? response()->file(Storage::path($path))
-            : response()->download(Storage::path($path), basename($path));
+        $headers = [
+            'Cache-Control' => 'private, no-store, max-age=0',
+            'X-Content-Type-Options' => 'nosniff',
+            'X-Robots-Tag' => 'noindex, nofollow',
+        ];
+
+        $response = $type === 'video'
+            ? response()->file(Storage::path($path), $headers + ['Content-Disposition' => 'inline'])
+            : response()->download(Storage::path($path), basename($path), $headers);
+
+        // o ficheiro não deve ficar guardado em caches intermédias
+        $response->setPrivate();
+
+        return $response;
+    }
+
+    /** O pedido veio de uma página de outro site? (Referer/Origin de um domínio que não é o da plataforma) */
+    private function fromOtherSite(Request $request): bool
+    {
+        $source = $request->headers->get('Origin') ?: $request->headers->get('Referer');
+        if (!$source) {
+            return false;
+        }
+
+        $host = strtolower((string) parse_url($source, PHP_URL_HOST));
+        $allowed = array_filter([
+            strtolower($request->getHost()),
+            strtolower((string) parse_url((string) config('app.frontend_url'), PHP_URL_HOST)),
+            strtolower((string) parse_url((string) config('app.url'), PHP_URL_HOST)),
+        ]);
+        if (app()->environment('local', 'testing')) {
+            $allowed = array_merge($allowed, ['localhost', '127.0.0.1']);
+        }
+
+        return $host === '' || !in_array($host, $allowed, true);
     }
 
     private function present(Lesson $lesson): array

@@ -126,9 +126,41 @@ class LessonAccessTest extends TestCase
         $this->assertNotNull($videoUrl);
         $this->assertNotNull($response->json('lesson.attachment_url'));
 
-        $this->get($videoUrl)->assertOk();
+        $this->get($videoUrl)->assertOk()->assertHeader('Cache-Control', 'max-age=0, no-store, private');
         // sem assinatura: recusado
         $this->get("/api/lessons/{$lesson->id}/media/video")->assertForbidden();
+    }
+
+    public function test_video_link_only_works_from_the_viewer_network_and_the_platform(): void
+    {
+        Storage::fake('local');
+        $course = Course::factory()->create();
+        $lesson = Lesson::factory()->for($course)->create(['video_path' => 'courses/1/videos/aula.mp4']);
+        Storage::disk('local')->put($lesson->video_path, 'video');
+
+        $url = $lesson->mediaUrls('41.63.10.5')['video_file_url'];
+
+        // mesma rede: funciona (também a partir da própria plataforma)
+        $this->withServerVariables(['REMOTE_ADDR' => '41.63.10.5'])->get($url)->assertOk();
+        $this->withServerVariables(['REMOTE_ADDR' => '41.63.10.5'])
+            ->withHeader('Referer', 'http://localhost/learn/curso')->get($url)->assertOk();
+
+        // link copiado e aberto noutra rede (ex.: servidor de um site de downloads): recusado
+        $this->withServerVariables(['REMOTE_ADDR' => '102.218.4.77'])->get($url)->assertForbidden();
+
+        // vídeo incorporado noutro site: recusado
+        $this->withServerVariables(['REMOTE_ADDR' => '41.63.10.5'])
+            ->withHeader('Referer', 'https://baixar-videos.example/download')->get($url)->assertForbidden();
+
+        // alterar o parâmetro da rede invalida a assinatura
+        $forged = preg_replace('/v=[0-9a-f]+/', 'v=' . Lesson::viewerKey('102.218.4.77'), $url);
+        $this->withServerVariables(['REMOTE_ADDR' => '102.218.4.77'])->get($forged)->assertForbidden();
+    }
+
+    public function test_ipv6_viewer_keeps_access_when_the_end_of_the_address_changes(): void
+    {
+        $this->assertSame(Lesson::viewerKey('2c0f:f4c0:1a2b:3c4d::1'), Lesson::viewerKey('2c0f:f4c0:1a2b:3c4d:aaaa:bbbb:cccc:dddd'));
+        $this->assertNotSame(Lesson::viewerKey('2c0f:f4c0:1a2b:3c4d::1'), Lesson::viewerKey('2c0f:f4c0:9999:3c4d::1'));
     }
 
     public function test_lesson_order_is_assigned_automatically(): void
