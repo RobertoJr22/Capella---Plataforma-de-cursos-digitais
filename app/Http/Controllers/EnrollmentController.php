@@ -50,21 +50,26 @@ class EnrollmentController extends Controller
             'course_id' => 'required|exists:courses,id',
         ]);
 
-        // Verifica se já está matriculado
-        $exists = Enrollment::where('student_id', $user->id)
+        // Verifica se já existe matrícula (a tabela tem unique student_id+course_id)
+        $existing = Enrollment::where('student_id', $user->id)
             ->where('course_id', $request->course_id)
-            ->exists();
+            ->first();
 
-        if ($exists) {
+        if ($existing && $existing->status !== 'canceled') {
             return response()->json(['message' => 'Já está matriculado neste curso'], 400);
         }
 
-        // Cria matrícula
-        $enrollment = Enrollment::create([
-            'student_id' => $user->id,
-            'course_id' => $request->course_id,
-            'status' => 'pending',
-        ]);
+        if ($existing) {
+            // Matrícula cancelada anteriormente: reactiva como pendente
+            $existing->update(['status' => 'pending']);
+            $enrollment = $existing;
+        } else {
+            $enrollment = Enrollment::create([
+                'student_id' => $user->id,
+                'course_id' => $request->course_id,
+                'status' => 'pending',
+            ]);
+        }
 
         return response()->json([
             'message' => 'Matrícula criada com sucesso!',

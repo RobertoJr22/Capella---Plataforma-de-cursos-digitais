@@ -35,6 +35,6 @@ class Course extends Model
     // 🔹 Aulas do curso
     public function lessons()
     {
-        return $this->hasMany(Lesson::class);
+        return $this->hasMany(Lesson::class)->orderBy('order');
     }
 }

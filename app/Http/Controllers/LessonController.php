@@ -4,18 +4,41 @@ namespace App\Http\Controllers;
 
 use App\Models\Lesson;
 use App\Models\Course;
+use App\Models\Enrollment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class LessonController extends Controller
 {
     /**
-     * 📋 Lista todas as aulas (públicas).
+     * 📋 Lista as aulas a que o utilizador tem acesso.
+     * - Admin: todas
+     * - Instrutor: aulas dos seus cursos
+     * - Estudante: aulas dos cursos onde está enrolled/completed
+     * Filtro opcional: ?course_id=
      */
-    public function index()
+    public function index(Request $request)
     {
-        $lessons = Lesson::with('course:id,title,instructor_id')->get();
-        return response()->json($lessons);
+        $user = Auth::user();
+
+        $query = Lesson::with('course:id,title,instructor_id')
+            ->orderBy('course_id')
+            ->orderBy('order');
+
+        if ($request->filled('course_id')) {
+            $query->where('course_id', $request->course_id);
+        }
+
+        if (!$user->isAdmin()) {
+            $query->whereHas('course', function ($q) use ($user) {
+                $q->where('instructor_id', $user->id)
+                    ->orWhereIn('courses.id', Enrollment::select('course_id')
+                        ->where('student_id', $user->id)
+                        ->whereIn('status', Enrollment::ACTIVE_ACCESS_STATUSES));
+            });
+        }
+
+        return response()->json($query->get());
     }
 
     /**
@@ -27,6 +50,11 @@ class LessonController extends Controller
 
         if (!$lesson) {
             return response()->json(['message' => 'Aula não encontrada'], 404);
+        }
+
+        // 🔒 Só quem tem acesso ao curso vê o conteúdo da aula
+        if (!Auth::user()->canAccessCourse($lesson->course)) {
+            return response()->json(['message' => 'Precisa de estar matriculado neste curso para ver a aula'], 403);
         }
 
         return response()->json($lesson);

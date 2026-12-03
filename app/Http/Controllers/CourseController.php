@@ -5,15 +5,25 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Course;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class CourseController extends Controller
 {
+    /**
+     * Relações carregadas nas rotas públicas: só o "índice" das aulas,
+     * sem video_url/attachment (conteúdo reservado a matriculados).
+     */
+    private const PUBLIC_RELATIONS = [
+        'instructor:id,name',
+        'lessons:id,course_id,title,order',
+    ];
+
     /**
      * Listar todos os cursos (público)
      */
     public function index()
     {
-        return Course::with('lessons')->get();
+        return Course::with(self::PUBLIC_RELATIONS)->get();
     }
 
     /**
@@ -21,15 +31,17 @@ class CourseController extends Controller
      */
     public function store(Request $request)
     {
-        // 🔹 Validação
+        $user = Auth::user();
+
+        // 🔹 Validação (admin tem de indicar um instrutor válido; para instrutor o campo é ignorado)
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'thumbnail' => 'nullable|string',
-            'instructor_id' => 'nullable|exists:users,id', // permitido apenas para admin
+            'instructor_id' => $user->role === 'admin'
+                ? ['required', Rule::exists('users', 'id')->whereIn('role', ['instructor', 'admin'])]
+                : ['nullable'],
         ]);
-
-        $user = Auth::user();
 
         // 🔹 Apenas instrutor ou admin pode criar
         if (!in_array($user->role, ['instructor', 'admin'])) {
@@ -61,7 +73,7 @@ class CourseController extends Controller
      */
     public function show(string $id)
     {
-        $course = Course::with('lessons')->findOrFail($id);
+        $course = Course::with(self::PUBLIC_RELATIONS)->findOrFail($id);
         return $course;
     }
 

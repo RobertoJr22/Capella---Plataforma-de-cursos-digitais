@@ -11,6 +11,9 @@ class Enrollment extends Model
 
     protected $table = 'enrollments';
 
+    // Estados que dão acesso ao conteúdo do curso
+    public const ACTIVE_ACCESS_STATUSES = ['enrolled', 'completed'];
+
     protected $fillable = [
         'student_id',
         'course_id',

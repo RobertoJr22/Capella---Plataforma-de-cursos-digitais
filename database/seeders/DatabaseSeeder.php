@@ -3,21 +3,29 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed the application's database.
+     * Utilizadores de desenvolvimento, um por perfil.
+     * O registo público não permite criar admins, por isso o admin vem daqui.
+     * Palavra-passe de todos: "password" (apenas para ambiente local).
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $users = [
+            ['name' => 'Admin Capella', 'email' => 'admin@capella.test', 'role' => 'admin'],
+            ['name' => 'Instrutor Capella', 'email' => 'instrutor@capella.test', 'role' => 'instructor'],
+            ['name' => 'Estudante Capella', 'email' => 'estudante@capella.test', 'role' => 'student'],
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ($users as $user) {
+            User::updateOrCreate(
+                ['email' => $user['email']],
+                $user + ['password' => Hash::make('password')]
+            );
+        }
     }
 }

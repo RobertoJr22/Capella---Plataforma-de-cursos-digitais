@@ -66,6 +66,22 @@ class User extends Authenticatable
         return $this->role === 'student';
     }
 
+    /**
+     * Pode ver o conteúdo (aulas) do curso?
+     * Admin, o instrutor dono do curso, ou estudante com matrícula enrolled/completed.
+     */
+    public function canAccessCourse(Course $course): bool
+    {
+        if ($this->isAdmin() || (int) $course->instructor_id === (int) $this->id) {
+            return true;
+        }
+
+        return Enrollment::where('student_id', $this->id)
+            ->where('course_id', $course->id)
+            ->whereIn('status', Enrollment::ACTIVE_ACCESS_STATUSES)
+            ->exists();
+    }
+
 
     // 🔹 Se for formador: cursos que ele ministra
     public function courses()
