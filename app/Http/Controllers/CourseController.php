@@ -31,6 +31,8 @@ class CourseController extends Controller
      */
     public function index(Request $request)
     {
+        $request->validate(['q' => 'nullable|string|max:100', 'free' => 'nullable|boolean', 'per_page' => 'nullable|integer']);
+
         return Course::published()
             ->with(self::PUBLIC_RELATIONS)
             ->withCount('lessons')
@@ -80,6 +82,7 @@ class CourseController extends Controller
      */
     public function manage(Request $request)
     {
+        $request->validate(['status' => 'nullable|string|max:100']);
         $user = Auth::user();
 
         return Course::with('instructor:id,name')
@@ -100,13 +103,13 @@ class CourseController extends Controller
 
         $rules = [
             'title' => 'required|string|max:255',
-            'description' => 'required|string',
+            'description' => 'required|string|max:10000',
             'thumbnail' => 'nullable|image|max:2048',
         ];
 
         if ($user->isAdmin()) {
             $rules['instructor_id'] = ['required', Rule::exists('users', 'id')->whereIn('role', ['instructor', 'admin'])];
-            $rules['price'] = 'nullable|numeric|min:0';
+            $rules['price'] = 'nullable|numeric|min:0|max:100000000';
         }
 
         $data = $request->validate($rules);
@@ -146,12 +149,12 @@ class CourseController extends Controller
 
         $rules = [
             'title' => 'sometimes|string|max:255',
-            'description' => 'sometimes|string',
+            'description' => 'sometimes|string|max:10000',
             'thumbnail' => 'nullable|image|max:2048',
         ];
 
         if ($user->isAdmin()) {
-            $rules['price'] = 'sometimes|numeric|min:0';
+            $rules['price'] = 'sometimes|numeric|min:0|max:100000000';
             $rules['instructor_id'] = ['sometimes', Rule::exists('users', 'id')->whereIn('role', ['instructor', 'admin'])];
         }
 
@@ -216,7 +219,7 @@ class CourseController extends Controller
     {
         $course = Course::withCount('lessons')->findOrFail($id);
 
-        $data = $request->validate(['price' => 'sometimes|numeric|min:0']);
+        $data = $request->validate(['price' => 'sometimes|numeric|min:0|max:100000000']);
 
         if ($course->lessons_count === 0) {
             return response()->json(['message' => 'O curso não tem aulas'], 400);

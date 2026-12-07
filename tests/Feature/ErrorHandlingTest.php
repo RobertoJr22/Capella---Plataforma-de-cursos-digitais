@@ -47,6 +47,10 @@ class ErrorHandlingTest extends TestCase
         $this->getJson('/api/me')->assertUnauthorized()
             ->assertJsonPath('message', 'A sua sessão terminou. Entre outra vez na sua conta.');
 
+        // pedido sem "Accept: application/json" (ex.: aberto no navegador ou por um script)
+        $this->put('/api/courses/1')->assertUnauthorized()
+            ->assertJsonPath('message', 'A sua sessão terminou. Entre outra vez na sua conta.');
+
         $this->actingAsRole('student');
         $this->getJson('/api/admin/users')->assertForbidden()
             ->assertJsonPath('message', 'Não tem permissão para fazer isto.');

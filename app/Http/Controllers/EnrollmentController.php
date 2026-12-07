@@ -30,6 +30,7 @@ class EnrollmentController extends Controller
      */
     public function index(Request $request)
     {
+        $request->validate(['course_id' => 'nullable|integer', 'status' => 'nullable|string|max:100']);
         $user = Auth::user();
 
         $query = Enrollment::query()

@@ -23,8 +23,43 @@ function publicProto(req) {
   return 'http';
 }
 
+/**
+ * Política de segurança do site (CSP): só corre código do próprio site; vídeos do
+ * YouTube/Vimeo são permitidos porque as aulas podem usar esses links.
+ * Usar os mesmos cabeçalhos no servidor de produção (Nginx/Apache).
+ */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' https://www.youtube.com https://s.ytimg.com https://player.vimeo.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "media-src 'self' blob: https:",
+  'frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com',
+  "connect-src 'self' https://*.vimeo.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+
 const app = express();
 app.disable('x-powered-by');
+
+// Cabeçalhos de segurança nas páginas do site (a API acrescenta os seus no Laravel)
+app.use((req, res, next) => {
+  if (!req.path.startsWith('/api') && !req.path.startsWith('/storage')) {
+    res.setHeader('Content-Security-Policy', CSP);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+    if (publicProto(req) === 'https') {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+  }
+  next();
+});
 
 // API e ficheiros públicos (capas) -> Laravel, mantendo o endereço público
 app.use(

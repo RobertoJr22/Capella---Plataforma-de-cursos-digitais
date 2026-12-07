@@ -47,7 +47,8 @@ return [
     |
     */
 
-    'expiration' => null,
+    // Minutos até a sessão expirar (30 dias por omissão). 0 = nunca expira.
+    'expiration' => ((int) env('SANCTUM_EXPIRATION', 60 * 24 * 30)) ?: null,
 
     /*
     |--------------------------------------------------------------------------

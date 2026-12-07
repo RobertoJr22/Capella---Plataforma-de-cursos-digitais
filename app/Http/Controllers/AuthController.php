@@ -9,10 +9,15 @@ use App\Notifications\WelcomeNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class AuthController extends Controller
 {
+    private const LOGIN_MAX_ATTEMPTS = 5;
+    private const LOGIN_LOCK_SECONDS = 15 * 60;
+
     /**
      * Registrar novo usuário
      */
@@ -51,11 +56,28 @@ class AuthController extends Controller
     {
         $data = $request->validated();
 
+        // Bloqueio por conta (além do limite por endereço de rede na rota):
+        // 5 tentativas erradas seguidas para o mesmo email bloqueiam esse email durante 15 minutos.
+        $key = 'login:' . Str::lower($data['email']);
+
+        if (RateLimiter::tooManyAttempts($key, self::LOGIN_MAX_ATTEMPTS)) {
+            $minutes = max(1, (int) ceil(RateLimiter::availableIn($key) / 60));
+
+            return response()->json([
+                'message' => "Muitas tentativas falhadas nesta conta. Tente outra vez daqui a {$minutes} "
+                    . ($minutes === 1 ? 'minuto' : 'minutos') . ' ou recupere a palavra-passe.',
+            ], 429);
+        }
+
         $user = User::where('email', $data['email'])->first();
 
         if (!$user || !Hash::check($data['password'], $user->password)) {
+            RateLimiter::hit($key, self::LOGIN_LOCK_SECONDS);
+
             return response()->json(['message' => 'Email ou palavra-passe incorretos'], 401);
         }
+
+        RateLimiter::clear($key);
 
         $token = $user->createToken('auth_token')->plainTextToken;
 
@@ -98,9 +120,20 @@ class AuthController extends Controller
         $data = $request->validate([
             'name' => 'sometimes|string|max:255',
             'email' => ['sometimes', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
+            'current_password' => 'nullable|string',
         ]);
 
-        $user->update($data);
+        // Mudar o email exige a palavra-passe atual: quem apanhar uma sessão aberta não fica com a conta
+        $emailChanges = isset($data['email']) && Str::lower($data['email']) !== Str::lower($user->email);
+
+        if ($emailChanges && !Hash::check((string) ($data['current_password'] ?? ''), $user->password)) {
+            return response()->json([
+                'message' => 'Para mudar o email, confirme a sua palavra-passe atual.',
+                'errors' => ['current_password' => ['Indique a palavra-passe atual para mudar o email.']],
+            ], 422);
+        }
+
+        $user->update(collect($data)->only(['name', 'email'])->all());
 
         return response()->json(['message' => 'Perfil atualizado', 'user' => $user]);
     }

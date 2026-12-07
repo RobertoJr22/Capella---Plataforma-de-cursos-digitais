@@ -47,6 +47,8 @@ class ContactController extends Controller
     /** Admin: lista de pedidos. ?status=new */
     public function index(Request $request)
     {
+        $request->validate(['status' => 'nullable|string|max:100']);
+
         return ContactMessage::with('handler:id,name')
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
             ->latest()

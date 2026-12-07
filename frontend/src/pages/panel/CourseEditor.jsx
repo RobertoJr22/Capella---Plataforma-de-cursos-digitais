@@ -578,7 +578,7 @@ function StatusActions({ course, onChanged }) {
           </button>
         )}
         {course.status === 'published' && (
-          <Link to={`/courses/${course.slug}`} className="btn btn--outline btn--sm" target="_blank">
+          <Link to={`/courses/${course.slug}`} className="btn btn--outline btn--sm" target="_blank" rel="noopener noreferrer">
             Ver na loja <ExternalLink size={14} />
           </Link>
         )}

@@ -24,6 +24,7 @@ class ProjectController extends Controller
 
     public function index(Request $request): JsonResponse
     {
+        $request->validate(['category' => 'nullable|string|max:100', 'limit' => 'nullable|integer']);
         $category = $request->query('category');
 
         $published = Project::published();

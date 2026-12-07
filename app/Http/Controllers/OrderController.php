@@ -44,6 +44,7 @@ class OrderController extends Controller
      */
     public function index(Request $request)
     {
+        $request->validate(['status' => 'nullable|string|max:100']);
         $user = Auth::user();
 
         return Order::with(['course:id,title,slug', 'user:id,name,email'])

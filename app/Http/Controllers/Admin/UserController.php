@@ -20,6 +20,8 @@ class UserController extends Controller
      */
     public function index(Request $request)
     {
+        $request->validate(['q' => 'nullable|string|max:100', 'role' => 'nullable|string|max:100']);
+
         return User::query()
             ->when($request->filled('role'), fn ($q) => $q->where('role', $request->role))
             ->when($request->filled('q'), fn ($q) => $q->where(function ($w) use ($request) {
@@ -61,6 +63,11 @@ class UserController extends Controller
         }
 
         $user->update($data);
+
+        // Palavra-passe nova: termina as sessões abertas dessa conta (menos a do admin neste pedido)
+        if (isset($data['password'])) {
+            $user->tokens()->where('id', '!=', $request->user()->currentAccessToken()?->id)->delete();
+        }
 
         return response()->json(['message' => 'Conta atualizada', 'user' => $user]);
     }

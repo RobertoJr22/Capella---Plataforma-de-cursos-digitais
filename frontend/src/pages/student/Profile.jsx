@@ -16,12 +16,13 @@ function Notice({ msg }) {
 
 function ProfileForm() {
   const { user, setUser } = useAuth();
-  const [form, setForm] = useState({ name: user.name, email: user.email });
+  const [form, setForm] = useState({ name: user.name, email: user.email, current_password: '' });
   const [errors, setErrors] = useState({});
   const [msg, setMsg] = useState(null);
   const [busy, setBusy] = useState(false);
 
   const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  const emailChanged = form.email.trim().toLowerCase() !== user.email.toLowerCase();
 
   const submit = async (e) => {
     e.preventDefault();
@@ -29,8 +30,11 @@ function ProfileForm() {
     setErrors({});
     setMsg(null);
     try {
-      const { data } = await api.put('/me', { name: form.name.trim(), email: form.email.trim() });
+      const payload = { name: form.name.trim(), email: form.email.trim() };
+      if (emailChanged) payload.current_password = form.current_password;
+      const { data } = await api.put('/me', payload);
       setUser(data.user);
+      setForm((f) => ({ ...f, current_password: '' }));
       setMsg({ tone: 'success', text: 'Dados atualizados.' });
     } catch (err) {
       if (err.response?.status === 422) setErrors(fieldErrors(err));
@@ -52,8 +56,29 @@ function ProfileForm() {
       <Field label="Email" id="email" error={errors.email}>
         <input id="email" name="email" type="email" className="input" autoComplete="email" value={form.email} onChange={onChange} aria-invalid={!!errors.email || undefined} />
       </Field>
+      {emailChanged && (
+        <Field
+          label="Palavra-passe atual"
+          id="profile_current_password"
+          error={errors.current_password}
+          hint="Por segurança, confirme a palavra-passe para mudar o email."
+        >
+          <PasswordInput
+            id="profile_current_password"
+            name="current_password"
+            autoComplete="current-password"
+            value={form.current_password}
+            onChange={onChange}
+            invalid={!!errors.current_password}
+          />
+        </Field>
+      )}
       <div>
-        <button type="submit" className="btn" disabled={busy || !changed || !form.name.trim()}>
+        <button
+          type="submit"
+          className="btn"
+          disabled={busy || !changed || !form.name.trim() || (emailChanged && !form.current_password)}
+        >
           {busy ? 'A guardar…' : 'Guardar alterações'}
         </button>
       </div>

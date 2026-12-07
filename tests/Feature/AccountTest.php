@@ -102,7 +102,7 @@ class AccountTest extends TestCase
     public function test_login_is_rate_limited(): void
     {
         for ($i = 0; $i < 20; $i++) {
-            $this->postJson('/api/login', ['email' => 'x@example.com', 'password' => 'errada'])->assertUnauthorized();
+            $this->postJson('/api/login', ['email' => "x{$i}@example.com", 'password' => 'errada'])->assertUnauthorized(); // emails diferentes: testa o limite por rede
         }
 
         $this->postJson('/api/login', ['email' => 'x@example.com', 'password' => 'errada'])->assertStatus(429);

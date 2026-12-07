@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 /*
 | Mensagens de validação em português (as que o site mostra debaixo de cada campo).
@@ -196,6 +196,10 @@ return [
         'status' => 'o estado',
         'admin_notes' => 'as notas',
         'category' => 'o tipo de trabalho',
+        'q' => 'a pesquisa',
+        'free' => 'o filtro de cursos gratuitos',
+        'per_page' => 'o número por página',
+        'limit' => 'o limite',
         'location' => 'o local',
         'year' => 'o ano',
         'area_m2' => 'a área',

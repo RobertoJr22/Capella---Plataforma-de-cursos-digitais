@@ -21,10 +21,18 @@ class DatabaseSeeder extends Seeder
     /**
      * Dados de desenvolvimento: um utilizador por perfil e cursos de exemplo de arquitetura.
      * O registo público só cria estudantes, por isso o admin e o instrutor vêm daqui.
-     * Palavra-passe de todos: "password" (apenas para ambiente local).
+     * Palavra-passe de todos: "123456" (apenas para ambiente local e demonstração).
      */
     public function run(): void
     {
+        // Contas de teste com palavra-passe fraca nunca podem ir para o servidor real
+        if (app()->isProduction()) {
+            $this->command?->warn('Em produção não se criam contas nem cursos de teste. Crie o admin com: php artisan tinker');
+            $this->call(PortfolioSeeder::class);
+
+            return;
+        }
+
         $users = [];
 
         foreach ([

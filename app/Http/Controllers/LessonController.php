@@ -28,6 +28,7 @@ class LessonController extends Controller
      */
     public function index(Request $request)
     {
+        $request->validate(['course_id' => 'nullable|integer']);
         $user = Auth::user();
 
         $query = Lesson::with('course:id,title,slug,instructor_id')
@@ -89,8 +90,8 @@ class LessonController extends Controller
         $validated = $request->validate([
             'course_id' => 'required|exists:courses,id',
             'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'video_url' => 'nullable|url|max:2048',
+            'description' => 'nullable|string|max:10000',
+            'video_url' => 'nullable|url:http,https|max:2048',
             'video' => self::VIDEO_RULES,
             'attachment' => self::ATTACHMENT_RULES,
             'order' => 'nullable|integer|min:1',
@@ -143,8 +144,8 @@ class LessonController extends Controller
 
         $validated = $request->validate([
             'title' => 'sometimes|string|max:255',
-            'description' => 'sometimes|string|nullable',
-            'video_url' => 'sometimes|nullable|url|max:2048',
+            'description' => 'sometimes|nullable|string|max:10000',
+            'video_url' => 'sometimes|nullable|url:http,https|max:2048',
             'video' => self::VIDEO_RULES,
             'attachment' => self::ATTACHMENT_RULES,
             'order' => 'sometimes|integer|min:1',

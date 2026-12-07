@@ -23,6 +23,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // mesma máquina (servidor de demonstração/túnel ou Nginx em produção).
         $middleware->trustProxies(at: ['127.0.0.1', '::1']);
 
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+
+        // Sem sessão: a API responde 401 em JSON (não há página de login no Laravel para onde redirecionar)
+        $middleware->redirectGuestsTo(fn (Request $request) => null);
+
           $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);
