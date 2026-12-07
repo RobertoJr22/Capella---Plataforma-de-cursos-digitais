@@ -143,6 +143,42 @@ class SecurityTest extends TestCase
         $this->getJson('/api/courses?q=desenho&free=1&per_page=9')->assertOk();
     }
 
+    /**
+     * O que alguém tentaria pela consola do navegador com a sua própria sessão de estudante:
+     * tudo é recusado ou ignorado pelo servidor.
+     */
+    public function test_student_cannot_escalate_through_crafted_requests(): void
+    {
+        $other = User::factory()->create(['role' => 'student']);
+        $course = Course::factory()->paid(20000)->create();
+        $order = \App\Models\Order::create(['user_id' => $other->id, 'course_id' => $course->id, 'amount' => 20000,
+            'payment_method' => \App\Models\Order::availableMethods()[0], 'status' => 'under_review']);
+
+        $student = $this->actingAsRole('student');
+
+        // tornar-se admin pelo perfil: o campo é ignorado
+        $this->putJson('/api/me', ['name' => 'Eu', 'role' => 'admin'])->assertOk();
+        $this->assertSame('student', $student->fresh()->role);
+
+        // mudar o preço, publicar ou apagar um curso
+        $this->putJson("/api/courses/{$course->id}", ['price' => 0])->assertForbidden();
+        $this->postJson("/api/courses/{$course->id}/publish")->assertForbidden();
+        $this->deleteJson("/api/courses/{$course->id}")->assertForbidden();
+
+        // aprovar pagamentos ou ver encomendas de outra pessoa
+        $this->postJson("/api/orders/{$order->id}/approve")->assertForbidden();
+        $this->getJson("/api/orders/{$order->id}")->assertForbidden();
+        $this->getJson("/api/orders/{$order->id}/proof")->assertForbidden();
+
+        // entrar num curso pago como se fosse gratuito
+        $this->postJson("/api/courses/{$course->id}/enroll")->assertStatus(422);
+        $this->assertFalse($student->canAccessCourse($course));
+
+        // criar contas ou ver a lista de utilizadores
+        $this->postJson('/api/admin/users', ['name' => 'X', 'email' => 'x@x.com', 'password' => '12345678', 'role' => 'admin'])->assertForbidden();
+        $this->getJson('/api/admin/users')->assertForbidden();
+    }
+
     public function test_api_sends_security_headers(): void
     {
         $this->getJson('/api/courses')

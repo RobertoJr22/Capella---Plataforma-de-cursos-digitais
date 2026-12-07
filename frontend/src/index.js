@@ -18,6 +18,11 @@ import './styles/portfolio.css';
 import './styles/info.css';
 
 import App from './App';
+import showConsoleWarning from './utils/consoleWarning';
+
+if (process.env.NODE_ENV === 'production') {
+  showConsoleWarning();
+}
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

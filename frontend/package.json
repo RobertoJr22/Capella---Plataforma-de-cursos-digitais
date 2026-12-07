@@ -9,12 +9,12 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^13.5.0",
-    "axios": "^1.12.2",
+    "axios": "^1.22.0",
     "lucide-react": "^0.468.0",
-    "plyr": "^3.7.8",
+    "plyr": "^3.8.5",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router-dom": "^7.9.4",
+    "react-router-dom": "^7.18.7",
     "react-scripts": "5.0.1",
     "web-vitals": "^2.1.4"
   },
@@ -50,5 +50,10 @@
       "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js",
       "^react-router$": "<rootDir>/node_modules/react-router/dist/development/index.js"
     }
+  },
+  "devDependencies": {
+    "compression": "^1.8.2",
+    "express": "^4.22.3",
+    "http-proxy-middleware": "~2.0.9"
   }
 }
